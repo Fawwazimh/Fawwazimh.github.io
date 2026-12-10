@@ -273,8 +273,8 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 /* Foto samar di kiri, antara About Me dan Skills: tidak menambah jarak antar section */
 .photo-band { position: relative; height: 0; pointer-events: none; }
 .photo-band img {
-  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  width: min(440px, 60vw); aspect-ratio: 3 / 4; object-fit: cover; opacity: .3;
+  position: absolute; left: 4vw; bottom: -3.5rem;   /* tepat di atas judul Skills */
+  width: min(320px, 50vw); aspect-ratio: 3 / 4; object-fit: cover; opacity: .3;
   -webkit-mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
 }
