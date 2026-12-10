@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fawwazi Maseeha Hakim | Portofolio Teknik Sumber Daya Air</title>
+  <meta name="description" content="Portofolio Fawwazi Maseeha Hakim (Azi), mahasiswa Teknik dan Pengelolaan Sumber Daya Air, FTSL ITB.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#home" class="nav-logo">Azi<span>.</span></a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#akademik">Akademik</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Teknik dan Pengelolaan Sumber Daya Air · ITB</p>
+        <h1>Fawwazi Maseeha Hakim</h1>
+        <p class="lead">Mahasiswa semester 5 yang tertarik pada hidrologi, hidraulika, dan rekayasa infrastruktur air: dari pemodelan banjir sampai perencanaan irigasi dan drainase.</p>
+        <div class="hero-cta">
+          <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+          <a href="#kontak" class="btn btn-ghost">Hubungi Saya</a>
+          <!-- TODO: aktifkan tombol CV setelah file assets/cv.pdf tersedia -->
+          <!-- <a href="assets/cv.pdf" class="btn btn-ghost" download>Unduh CV</a> -->
+        </div>
+      </div>
+      <div class="hero-photo">
+        <!-- TODO: ganti placeholder ini dengan foto: <img src="assets/foto.jpg" alt="Foto Fawwazi Maseeha Hakim"> -->
+        <div class="photo-placeholder" aria-label="Placeholder foto profil">
+          <span>FOTO</span>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+      </svg>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="section">
+      <h2 class="section-title">Tentang Saya</h2>
+      <div class="about-grid">
+        <div>
+          <p>Halo, saya <strong>Azi</strong>. Saat ini saya menempuh studi di program studi <strong>Teknik dan Pengelolaan Sumber Daya Air</strong>, Fakultas Teknik Sipil dan Lingkungan (FTSL), Institut Teknologi Bandung.</p>
+          <p>Fokus belajar saya ada pada analisis hidrologi, pemodelan hidraulik sungai dan saluran, serta pengelolaan sistem irigasi dan drainase perkotaan. Saya juga mengembangkan kemampuan pemrograman Python untuk otomasi analisis data hidrologi dan GIS.</p>
+          <!-- TODO: tambahkan 1–2 kalimat tentang minat karier / tujuan (mis. magang, riset, konsultan SDA) -->
+        </div>
+        <ul class="facts">
+          <li><span>Kampus</span>Institut Teknologi Bandung</li>
+          <li><span>Fakultas</span>FTSL</li>
+          <li><span>Program Studi</span>Teknik dan Pengelolaan Sumber Daya Air</li>
+          <li><span>Semester</span>5</li>
+          <li><span>Domisili</span>Bandung</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian" class="section section-alt">
+      <h2 class="section-title">Keahlian &amp; Perangkat Lunak</h2>
+      <div class="skill-groups">
+        <div class="skill-card">
+          <h3>Pemodelan Hidrologi &amp; Hidraulika</h3>
+          <ul class="chips">
+            <li>HEC-HMS</li><li>HEC-RAS</li><li>EPA SWMM</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>GIS &amp; Pemetaan</h3>
+          <ul class="chips">
+            <li>QGIS</li><li>Google Earth Pro</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Desain &amp; Perhitungan Teknik</h3>
+          <ul class="chips">
+            <li>AutoCAD</li><li>Mathcad</li><li>Microsoft Excel</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Pemrograman &amp; Dokumentasi</h3>
+          <ul class="chips">
+            <li>Python</li><li>VS Code</li><li>Git &amp; GitHub</li><li>Microsoft Word</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AKADEMIK -->
+    <section id="akademik" class="section">
+      <h2 class="section-title">Mata Kuliah Relevan</h2>
+      <div class="course-grid">
+        <div class="course"><span class="code">SA3101</span>Sistem dan Rekayasa Irigasi</div>
+        <div class="course"><span class="code">SA3102</span>Rekayasa Sungai</div>
+        <div class="course"><span class="code">SA3105</span>Rekayasa Drainase</div>
+        <div class="course"><span class="code">SA3104</span>Hidroklimatologi</div>
+        <div class="course"><span class="code">SA3103</span>Analisis Struktur</div>
+        <div class="course"><span class="code">SA4115</span>Sistem dan Rekayasa Transportasi Air</div>
+        <div class="course"><span class="code">SA4114</span>Pengenalan Model Fisik Hidraulik</div>
+        <div class="course"><span class="code">SA4111</span>Manajemen Konstruksi Bangunan Air</div>
+        <div class="course"><span class="code">WI2022</span>Manajemen Proyek</div>
+      </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="proyek" class="section section-alt">
+      <h2 class="section-title">Proyek</h2>
+      <p class="section-sub">Placeholder: ganti tiap kartu dengan proyek/tugas besar yang sudah dikerjakan.</p>
+      <div class="project-grid">
+        <!-- TODO: duplikasi <article> ini untuk tiap proyek -->
+        <article class="project-card">
+          <div class="project-thumb">Gambar proyek</div>
+          <div class="project-body">
+            <p class="project-tag">HEC-HMS · Hidrologi</p>
+            <h3>[Judul Proyek 1]</h3>
+            <p>[Contoh: Analisis debit banjir rencana DAS ... menggunakan HEC-HMS dengan metode SCS-CN.]</p>
+            <a href="#" class="project-link">Detail →</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-thumb">Gambar proyek</div>
+          <div class="project-body">
+            <p class="project-tag">HEC-RAS · Hidraulika Sungai</p>
+            <h3>[Judul Proyek 2]</h3>
+            <p>[Contoh: Pemodelan profil muka air sungai ... untuk debit kala ulang 25 tahun.]</p>
+            <a href="#" class="project-link">Detail →</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-thumb">Gambar proyek</div>
+          <div class="project-body">
+            <p class="project-tag">SWMM · Drainase</p>
+            <h3>[Judul Proyek 3]</h3>
+            <p>[Contoh: Evaluasi kapasitas saluran drainase kawasan ... dengan EPA SWMM.]</p>
+            <a href="#" class="project-link">Detail →</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-thumb">Gambar proyek</div>
+          <div class="project-body">
+            <p class="project-tag">Python · QGIS</p>
+            <h3>[Judul Proyek 4]</h3>
+            <p>[Contoh: Script Python untuk analisis frekuensi curah hujan dan peta isohyet di QGIS.]</p>
+            <a href="#" class="project-link">Detail →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="section">
+      <h2 class="section-title">Kontak</h2>
+      <p class="section-sub">Terbuka untuk diskusi, kolaborasi, dan kesempatan magang di bidang sumber daya air.</p>
+      <div class="contact-list">
+        <!-- TODO: isi tautan kontak yang ingin ditampilkan, hapus yang tidak dipakai -->
+        <a class="contact-item" href="https://github.com/Fawwazimh" target="_blank" rel="noopener">
+          <span class="contact-label">GitHub</span>github.com/Fawwazimh
+        </a>
+        <a class="contact-item placeholder" href="#">
+          <span class="contact-label">LinkedIn</span>[tautan LinkedIn]
+        </a>
+        <a class="contact-item placeholder" href="#">
+          <span class="contact-label">Email</span>[alamat email, opsional]
+        </a>
+        <a class="contact-item placeholder" href="#">
+          <span class="contact-label">Instagram</span>[opsional]
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Fawwazi Maseeha Hakim · Dibuat dengan HTML, CSS &amp; JavaScript · Di-host di GitHub Pages</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
