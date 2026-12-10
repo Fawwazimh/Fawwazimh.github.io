@@ -73,74 +73,108 @@ const heroPhotos = Array.from({ length: 43 }, (_, i) =>
   `assets/gallery/foto-${String(i + 1).padStart(2, "0")}.jpg`
 );
 
-const placeholderColors = ["#ddd", "#ccc", "#bbb", "#eee"];
 const TILE = 48, GAP = 1;
-const RADIUS = 140;     // jangkauan efek (px)
-const MAX_SCALE = 2.1;  // ukuran foto tepat di bawah kursor
+const RADIUS = 140;       // jangkauan efek (px)
+const MAX_SCALE = 2.1;    // ukuran foto tepat di bawah kursor
+const TOP_OPACITY = .14;  // opacity foto paling atas halaman
+const TOP_HOVER = .55;    // opacity maksimum saat disorot (paling atas)
 const canHover = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
 
 // Urutan foto: semua foto dipakai merata, dan foto yang sama tidak bersebelahan
-function photoIndex(i, cols, offset) {
+function photoIndex(i, cols) {
   const n = heroPhotos.length;
   const shift = cols % n === 0 ? Math.floor(i / cols) : 0; // cegah satu kolom berisi foto yang sama
-  return (i + shift + offset) % n;
+  return (i + shift) % n;
 }
 
-// Pasang galeri dock di sebuah section. baseOpacity/maxOpacity mengatur seberapa samar fotonya.
-function setupGallery(section, gallery, { baseOpacity, maxOpacity, offset = 0 }) {
-  let pointer = null, frame = 0;
+// Satu galeri untuk seluruh halaman: makin ke bawah makin pudar
+const pageGallery = document.querySelector(".page-gallery");
+let tiles = [], base = [], peak = [], cols = 1, colW = TILE;
+let pointer = null, frame = 0, active = new Set();
 
-  function build() {
-    const cols = Math.max(1, Math.floor((section.clientWidth - GAP) / (TILE + GAP)));
-    const rows = Math.ceil((section.clientHeight - GAP) / (TILE + GAP)) + 1;
-    gallery.innerHTML = "";
-    for (let i = 0; i < cols * rows; i++) {
-      const tile = document.createElement("div");
-      tile.className = "hero-tile";
-      tile.style.setProperty("--tile-bg", heroPhotos.length
-        ? `url("${heroPhotos[photoIndex(i, cols, offset)]}")`
-        : placeholderColors[i % placeholderColors.length]);
-      tile.style.setProperty("--o", baseOpacity);
-      gallery.appendChild(tile);
+function buildGallery() {
+  pageGallery.style.height = "0px";
+  const H = document.documentElement.scrollHeight;
+  const W = pageGallery.clientWidth;
+  pageGallery.style.height = H + "px";
+  cols = Math.max(1, Math.floor((W - GAP) / (TILE + GAP)));
+  colW = (W - 2 * GAP - (cols - 1) * GAP) / cols;
+  const rows = Math.ceil(H / (TILE + GAP));
+  const frag = document.createDocumentFragment();
+  tiles = []; base = []; peak = []; active = new Set();
+  for (let i = 0; i < cols * rows; i++) {
+    const y = Math.floor(i / cols) * (TILE + GAP);
+    const fade = Math.pow(Math.max(0, 1 - y / H), 1.6); // 1 di atas -> 0 di bawah
+    const tile = document.createElement("div");
+    tile.className = "hero-tile";
+    tile.style.setProperty("--tile-bg", `url("${heroPhotos[photoIndex(i, cols)]}")`);
+    base[i] = TOP_OPACITY * fade;
+    peak[i] = base[i] + (TOP_HOVER - TOP_OPACITY) * fade + .04;
+    tile.style.setProperty("--o", base[i].toFixed(3));
+    tiles.push(tile);
+    frag.appendChild(tile);
+  }
+  pageGallery.replaceChildren(frag);
+}
+
+function setTile(i, k) {
+  const t = tiles[i];
+  t.style.setProperty("--s", (1 + (MAX_SCALE - 1) * k).toFixed(3));
+  t.style.setProperty("--o", (base[i] + (peak[i] - base[i]) * k).toFixed(3));
+  t.style.zIndex = k > 0 ? Math.round(k * 10) : "";
+}
+
+function magnify() {
+  frame = 0;
+  const next = new Set();
+  if (pointer) {
+    // posisi tile dihitung dari baris/kolom (tanpa getBoundingClientRect, jadi ringan)
+    const reach = RADIUS * 1.5;
+    const c0 = Math.max(0, Math.floor((pointer.x - reach) / (colW + GAP)));
+    const c1 = Math.min(cols - 1, Math.floor((pointer.x + reach) / (colW + GAP)));
+    const r0 = Math.max(0, Math.floor((pointer.y - reach) / (TILE + GAP)));
+    const r1 = Math.floor((pointer.y + reach) / (TILE + GAP));
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        const i = r * cols + c;
+        if (i >= tiles.length) continue;
+        const cx = GAP + c * (colW + GAP) + colW / 2;
+        const cy = GAP + r * (TILE + GAP) + TILE / 2;
+        let k = Math.max(0, 1 - Math.hypot(pointer.x - cx, pointer.y - cy) / RADIUS);
+        if (k <= 0) continue;
+        k = k * k * (3 - 2 * k); // smoothstep, transisi lebih halus
+        setTile(i, k);
+        next.add(i);
+      }
     }
   }
-
-  function magnify() {
-    frame = 0;
-    gallery.querySelectorAll(".hero-tile").forEach((tile) => {
-      let k = 0;
-      if (pointer) {
-        const r = tile.getBoundingClientRect();
-        // pakai posisi asli (tanpa skala) supaya tidak "goyang"
-        const s = parseFloat(tile.style.getPropertyValue("--s")) || 1;
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        const d = Math.hypot(pointer.x - cx, pointer.y - cy) / Math.sqrt(s);
-        k = Math.max(0, 1 - d / RADIUS);
-        k = k * k * (3 - 2 * k); // smoothstep, transisi lebih halus
-      }
-      tile.style.setProperty("--s", (1 + (MAX_SCALE - 1) * k).toFixed(3));
-      tile.style.setProperty("--o", (baseOpacity + (maxOpacity - baseOpacity) * k).toFixed(3));
-      tile.style.zIndex = k > 0 ? Math.round(k * 10) : "";
-    });
-  }
-  const requestMagnify = () => { if (!frame) frame = requestAnimationFrame(magnify); };
-
-  build();
-  let resizeTimer;
-  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(build, 200); });
-
-  if (canHover) {
-    section.addEventListener("mousemove", (e) => { pointer = { x: e.clientX, y: e.clientY }; requestMagnify(); });
-    section.addEventListener("mouseleave", () => { pointer = null; requestMagnify(); });
-    window.addEventListener("scroll", () => { if (pointer) requestMagnify(); }, { passive: true });
-  }
+  active.forEach((i) => { if (!next.has(i) && tiles[i]) setTile(i, 0); });
+  active = next;
 }
+const requestMagnify = () => { if (!frame) frame = requestAnimationFrame(magnify); };
 
-setupGallery(document.querySelector(".hero"), document.querySelector(".hero-gallery"),
-  { baseOpacity: .14, maxOpacity: .55 });
-const skillsSection = document.querySelector("#skills");
-setupGallery(skillsSection, skillsSection.querySelector(".hero-gallery"),
-  { baseOpacity: .06, maxOpacity: .3, offset: 17 });
+buildGallery();
+let lastH = document.documentElement.scrollHeight, lastW = innerWidth, rebuildTimer;
+function maybeRebuild() {
+  clearTimeout(rebuildTimer);
+  rebuildTimer = setTimeout(() => {
+    pageGallery.style.height = "0px";
+    const H = document.documentElement.scrollHeight;
+    pageGallery.style.height = lastH + "px";
+    if (Math.abs(H - lastH) > TILE || innerWidth !== lastW) { lastH = H; lastW = innerWidth; buildGallery(); }
+  }, 200);
+}
+window.addEventListener("resize", maybeRebuild);
+window.addEventListener("load", maybeRebuild);
+new ResizeObserver(maybeRebuild).observe(document.querySelector("main"));
+
+if (canHover) {
+  let client = null;
+  const update = () => { if (client) { pointer = { x: client.x + scrollX, y: client.y + scrollY }; requestMagnify(); } };
+  document.addEventListener("mousemove", (e) => { client = { x: e.clientX, y: e.clientY }; update(); });
+  document.addEventListener("mouseleave", () => { client = null; pointer = null; requestMagnify(); });
+  window.addEventListener("scroll", update, { passive: true });
+}
 
 // ===== Tab mata kuliah per semester =====
 const courseTabs = [...document.querySelectorAll(".course-tab")];
