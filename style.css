@@ -210,7 +210,7 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 .contact-item { padding: 1.25rem; background: #fff; border-radius: var(--radius); border: 1px solid #e4e2cf; transition: border-color .2s, box-shadow .2s; word-break: break-word; }
 .contact-item:hover { border-color: var(--sky); box-shadow: var(--shadow); }
 .contact-item.placeholder { color: var(--muted); border-style: dashed; }
-.contact-label { display: block; font-weight: 600; color: var(--navy); margin-bottom: .25rem; }
+.contact-label { display: block; font-weight: 600; color: var(--navy); }
 
 /* FOOTER */
 .footer { text-align: center; padding: 2rem 6vw; background: var(--navy); color: var(--cream); font-size: .9rem; }
