@@ -178,8 +178,9 @@ img { max-width: 100%; display: block; }
   font: inherit; font-weight: 600; cursor: pointer;
   padding: .55rem 1.2rem; border-radius: 0;
   border: 2px solid var(--navy); background: transparent; color: var(--navy);
-  transition: background .2s, color .2s;
+  transition: background .2s, color .2s, transform .2s cubic-bezier(.3,1.4,.5,1);
 }
+.course-tab:hover { transform: scale(1.12); }
 .course-tab small { font-weight: 500; opacity: .75; }
 .course-tab:hover { background: var(--lime); }
 .course-tab[aria-selected="true"] { background: var(--navy); color: var(--cream); }
@@ -187,8 +188,8 @@ img { max-width: 100%; display: block; }
 .course-panel[hidden] { display: none; }
 .course-panel:not([hidden]) { animation: panel-in .35s ease; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.course { display: block; color: inherit; transition: transform .15s, box-shadow .2s, border-color .2s; }
-a.course:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-left-color: var(--navy); }
+.course { display: block; position: relative; color: inherit; transition: transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s, border-color .2s; }
+a.course:hover { transform: scale(1.07); z-index: 2; box-shadow: var(--shadow); border-left-color: var(--navy); }
 .course-open { display: block; margin-top: .35rem; font-size: .78rem; font-weight: 600; color: var(--water); opacity: 0; transition: opacity .2s; }
 a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 @media (hover: none) { .course-open { opacity: 1; } }
@@ -225,6 +226,7 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .nav-ball, .nav-links { transition: none; }
+  .course-tab:hover, a.course:hover { transform: none; }
   .hero-tile { transition: none; }
   .nav-menu:not(.open) .nav-ball-face { animation: none; }
 }
