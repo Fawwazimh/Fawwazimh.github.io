@@ -11,7 +11,8 @@ function measureRoll() {
   // Jarak gelinding = lebar daftar menu + celah; putaran sesuai keliling bola
   const gap = parseFloat(getComputedStyle(menu).paddingLeft) - ball.offsetWidth;
   const distance = links.scrollWidth + gap;
-  const spin = (distance / (Math.PI * ball.offsetWidth)) * 360;
+  // dibulatkan ke putaran penuh supaya tanda "?" berdiri tegak lagi di akhir
+  const spin = Math.max(1, Math.round(distance / (Math.PI * ball.offsetWidth))) * 360;
   menu.style.setProperty("--roll", distance + "px");
   menu.style.setProperty("--spin", spin + "deg");
 }
