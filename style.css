@@ -184,6 +184,11 @@ img { max-width: 100%; display: block; }
 .course-panel[hidden] { display: none; }
 .course-panel:not([hidden]) { animation: panel-in .35s ease; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.course { display: block; color: inherit; transition: transform .15s, box-shadow .2s, border-color .2s; }
+a.course:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-left-color: var(--navy); }
+.course-open { display: block; margin-top: .35rem; font-size: .78rem; font-weight: 600; color: var(--water); opacity: 0; transition: opacity .2s; }
+a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
+@media (hover: none) { .course-open { opacity: 1; } }
 .course .code { display: block; font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--water); }
 
 /* PROJECTS */
