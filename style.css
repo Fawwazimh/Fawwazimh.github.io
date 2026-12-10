@@ -176,7 +176,12 @@ img { max-width: 100%; display: block; }
 .skill-card { background: #fff; padding: 1.5rem; border-radius: var(--radius); box-shadow: var(--shadow); }
 .skill-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 1rem; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
-.chips li { background: var(--lime); color: var(--navy); font-weight: 500; font-size: .9rem; padding: .35rem .85rem; border-radius: 999px; }
+.chips li {
+  background: #fff; color: var(--navy); font-weight: 500; font-size: .9rem;
+  padding: .4rem .8rem; border: 1px solid #e3e3e3; border-left: 4px solid var(--accent); border-radius: 8px;
+  transition: transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s;
+}
+.chips li:hover { transform: scale(1.08); box-shadow: var(--shadow); }
 
 /* COURSES */
 .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
