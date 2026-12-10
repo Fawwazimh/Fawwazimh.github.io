@@ -196,6 +196,8 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 .project-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .2s; display: flex; flex-direction: column; }
 .project-card:hover { transform: translateY(-4px); }
 .project-thumb { aspect-ratio: 16/9; display: grid; place-items: center; background: linear-gradient(135deg, var(--lime), var(--sky)); color: var(--navy); font-size: .85rem; }
+.project-thumb--text span { font-weight: 700; font-size: 1.3rem; text-align: center; line-height: 1.25; color: var(--navy); }
+.project-thumb img { background: #fff; }
 .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .project-body { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
 .project-tag { font-family: "JetBrains Mono", monospace; font-size: .75rem; color: var(--water); margin-bottom: .4rem; }

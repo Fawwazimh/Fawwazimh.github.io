@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
   <header class="nav">
@@ -149,43 +149,24 @@
     <!-- PROJECTS -->
     <section id="projects" class="section section-alt">
       <h2 class="section-title">Projects</h2>
-      <p class="section-sub">Placeholder: replace each card with a completed project or major assignment.</p>
       <div class="project-grid">
-        <!-- TODO: duplicate this <article> for each project -->
         <article class="project-card">
-          <div class="project-thumb">Project image</div>
+          <div class="project-thumb project-thumb--text"><span>Bedadung II<br>Irrigation Area</span></div>
           <div class="project-body">
-            <p class="project-tag">HEC-HMS · Hydrology</p>
-            <h3>[Project Title 1]</h3>
-            <p>[Example: Design flood discharge analysis of the ... watershed in HEC-HMS using the SCS-CN method.]</p>
-            <a href="#" class="project-link">Details →</a>
+            <p class="project-tag">SA3101 · QGIS · Excel · Irrigation</p>
+            <h3>Irrigation System Design: Bedadung II Irrigation Area, Jember</h3>
+            <p>Planned a technical irrigation system for the Gunung Sadeng irrigation area in Jember, East Java. The work covers DEM-based watershed delineation and weir siting in GIS, dependable discharge analysis (Q50/Q80), a water balance to set the cropping pattern and planting schedule, tertiary block layout, and hydraulic sizing of supply and drainage canals with water-level control.</p>
+            <!-- TODO: ganti href dengan link file PDF laporan irigasi setelah diupload ke Drive -->
+            <a href="https://drive.google.com/drive/folders/1LWKuCFEBIZxrVPD75-cTDdGCqx-IbcYU" class="project-link" target="_blank" rel="noopener">Read report →</a>
           </div>
         </article>
         <article class="project-card">
-          <div class="project-thumb">Project image</div>
+          <div class="project-thumb"><img src="assets/projects/drainage-uditch.jpg" alt="3D illustration of the designed U-ditch channel D01" loading="lazy"></div>
           <div class="project-body">
-            <p class="project-tag">HEC-RAS · River Hydraulics</p>
-            <h3>[Project Title 2]</h3>
-            <p>[Example: Water surface profile modeling of the ... River for a 25-year return period flow.]</p>
-            <a href="#" class="project-link">Details →</a>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-thumb">Project image</div>
-          <div class="project-body">
-            <p class="project-tag">SWMM · Drainage</p>
-            <h3>[Project Title 3]</h3>
-            <p>[Example: Drainage channel capacity evaluation for the ... area using EPA SWMM.]</p>
-            <a href="#" class="project-link">Details →</a>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-thumb">Project image</div>
-          <div class="project-body">
-            <p class="project-tag">Python · QGIS</p>
-            <h3>[Project Title 4]</h3>
-            <p>[Example: Python script for rainfall frequency analysis and isohyet mapping in QGIS.]</p>
-            <a href="#" class="project-link">Details →</a>
+            <p class="project-tag">SA3105 · EPA SWMM · Excel · Drainage · Team of 3</p>
+            <h3>Urban Drainage Design: Awani Studento Area, Jatinangor</h3>
+            <p>Redesigned the drainage network of a flood-prone residential block in Jatinangor, Sumedang. Corrected satellite rainfall (2000–2024) with statistical tests and frequency analysis, surveyed existing channels, and modelled existing and design conditions in EPA SWMM. The proposed U-ditch channels remove all surcharge and flooding at the critical node, with capacity ratios of 1.27–1.34.</p>
+            <a href="https://drive.google.com/file/d/1_iW08JU4m-ioSVji2CwDU9R7eEtW2x9B/view" class="project-link" target="_blank" rel="noopener">Read report →</a>
           </div>
         </article>
       </div>
@@ -217,6 +198,6 @@
     <p>© <span id="year"></span> Fawwazi Maseeha Hakim · Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</p>
   </footer>
 
-  <script src="script.js?v=23"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>
