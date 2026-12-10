@@ -269,3 +269,11 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 
 .flag { display: inline-block; vertical-align: -2px; margin-left: .35rem; border: 1px solid #ccc; border-radius: 2px; }
 .name-accent { color: var(--accent); }
+
+/* Foto pemisah antara About Me dan Skills: samar, tepi menyatu dengan latar */
+.photo-band { display: flex; justify-content: center; margin: -2rem 0; pointer-events: none; }
+.photo-band img {
+  width: min(560px, 85vw); aspect-ratio: 3 / 4; object-fit: cover; opacity: .2;
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+}
