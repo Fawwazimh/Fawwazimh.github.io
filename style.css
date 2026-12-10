@@ -86,7 +86,7 @@ img { max-width: 100%; display: block; }
 .nav-menu.open .nav-links { clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; }
 /* Pin bowling di ujung kiri lintasan bola */
 .nav-pins {
-  position: absolute; right: calc(100% + 6px); bottom: calc(50% - var(--ball) / 2);
+  position: absolute; right: calc(100% - 12px); bottom: calc(50% - var(--ball) / 2);
   display: flex; align-items: flex-end; gap: 3px; pointer-events: none;
 }
 .pin {
@@ -100,9 +100,9 @@ img { max-width: 100%; display: block; }
   opacity: 0;
   transition: transform .45s cubic-bezier(.5,0,.75,.4) var(--hit), opacity .5s ease calc(var(--hit) + .2s);
 }
-.nav-menu.open .pin:nth-child(3) { --hit: .72s; transform: translate(-4px, 2px) rotate(-84deg); }
-.nav-menu.open .pin:nth-child(2) { --hit: .8s;  transform: translate(-7px, 3px) rotate(-96deg); }
-.nav-menu.open .pin:nth-child(1) { --hit: .88s; transform: translate(-12px, 4px) rotate(-78deg); }
+.nav-menu.open .pin:nth-child(3) { --hit: .62s; transform: translate(-4px, 2px) rotate(-84deg); }
+.nav-menu.open .pin:nth-child(2) { --hit: .7s;  transform: translate(-7px, 3px) rotate(-96deg); }
+.nav-menu.open .pin:nth-child(1) { --hit: .78s; transform: translate(-12px, 4px) rotate(-78deg); }
 /* pantulan dipasang di isi bola, bukan di bola, supaya tidak bentrok dengan transisi gelinding */
 .nav-menu:not(.open) .nav-ball-face { animation: ball-bounce .6s ease-in-out .3s infinite; }
 @keyframes ball-bounce {
