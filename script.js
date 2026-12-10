@@ -195,3 +195,16 @@ courseTabs.forEach((tab, i) => {
     selectTab(next); next.focus();
   });
 });
+
+// ===== Bar navigasi: tersembunyi di awal, muncul saat kursor bergerak / scroll =====
+const navBar = document.querySelector(".nav");
+let navHideTimer;
+function showNav() {
+  navBar.classList.add("show");
+  clearTimeout(navHideTimer);
+  navHideTimer = setTimeout(() => {
+    if (navBar.matches(":hover") || menu.classList.contains("open") || navBar.contains(document.activeElement)) return showNav();
+    navBar.classList.remove("show");
+  }, 2500);
+}
+["mousemove", "scroll", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, showNav, { passive: true }));

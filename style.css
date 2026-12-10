@@ -32,13 +32,16 @@ img { max-width: 100%; display: block; }
 
 /* NAV */
 .nav {
-  position: sticky; top: 0; z-index: 10;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  transform: translateY(-100%); opacity: 0;   /* tersembunyi sampai kursor bergerak */
+  transition: transform .35s ease, opacity .35s ease;
   display: flex; align-items: center; justify-content: space-between;
   padding: 1rem 6vw;
   background: rgba(250, 250, 250, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid #dddddd;
 }
+.nav.show { transform: none; opacity: 1; }
 .nav-logo { font-weight: 700; font-size: 1.35rem; color: var(--navy); }
 .nav-logo span { color: var(--accent); }
 /* --- Menu dengan bola "?" yang menggelinding --- */
@@ -93,9 +96,8 @@ img { max-width: 100%; display: block; }
   position: relative;
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center;
   padding: 6rem 6vw 6rem;
-  min-height: calc(100vh - 66px);   /* hero mengisi layar, About Me tidak mengintip */
-  min-height: calc(100svh - 66px);
-  border-top: 3px solid var(--navy);      /* batas atas, sama dengan bawah */
+  min-height: 100vh;   /* hero penuh satu layar, About Me tidak mengintip */
+  min-height: 100svh;
   background: transparent;   /* galeri foto satu halaman terlihat di belakang */
   color: var(--navy);
   overflow: hidden;
