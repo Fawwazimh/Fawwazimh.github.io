@@ -76,7 +76,7 @@ const heroPhotos = Array.from({ length: 43 }, (_, i) =>
 const TILE = 48, GAP = 1;
 const RADIUS = 140;       // jangkauan efek (px)
 const MAX_SCALE = 2.1;    // ukuran foto tepat di bawah kursor
-const TOP_OPACITY = .14;  // opacity foto paling atas halaman
+const TOP_OPACITY = .16;  // opacity foto paling atas halaman
 const TOP_HOVER = .55;    // opacity maksimum saat disorot (paling atas)
 const canHover = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
 
