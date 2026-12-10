@@ -169,6 +169,8 @@ img { max-width: 100%; display: block; }
 /* COURSES */
 .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 .course { padding: 1rem 1.25rem; background: #fff; border: 1px solid #e4e2cf; border-left: 4px solid var(--sky); border-radius: 10px; font-weight: 500; }
+.course-term { font-size: 1rem; font-family: "JetBrains Mono", monospace; color: var(--water); margin: 2rem 0 .9rem; }
+#academics .section-title + .course-term { margin-top: 2rem; }
 .course .code { display: block; font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--water); }
 
 /* PROJECTS */
