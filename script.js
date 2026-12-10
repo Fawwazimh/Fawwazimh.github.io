@@ -1,19 +1,35 @@
 // Auto-update footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Mobile menu
-const toggle = document.querySelector(".nav-toggle");
+// Bola "?" yang menggelinding ke kiri dan membuka menu
+const menu = document.querySelector(".nav-menu");
+const ball = document.querySelector(".nav-ball");
 const links = document.querySelector(".nav-links");
-toggle.addEventListener("click", () => {
-  const open = links.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open);
-});
+const mobileQuery = window.matchMedia("(max-width: 820px)");
+
+function measureRoll() {
+  // Jarak gelinding = lebar daftar menu + celah; putaran sesuai keliling bola
+  const gap = parseFloat(getComputedStyle(menu).paddingLeft) - ball.offsetWidth;
+  const distance = links.scrollWidth + gap;
+  const spin = (distance / (Math.PI * ball.offsetWidth)) * 360;
+  menu.style.setProperty("--roll", distance + "px");
+  menu.style.setProperty("--spin", spin + "deg");
+}
+
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  ball.setAttribute("aria-expanded", open);
+  ball.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+measureRoll();
+window.addEventListener("resize", measureRoll);
+document.fonts && document.fonts.ready.then(measureRoll);
+ball.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
 links.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    links.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  })
+  a.addEventListener("click", () => { if (mobileQuery.matches) setMenu(false); })
 );
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
 // Reveal-on-scroll animation
 const revealTargets = document.querySelectorAll(

@@ -13,14 +13,19 @@
 <body>
   <header class="nav">
     <a href="#home" class="nav-logo">Azi<span>.</span></a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#academics">Academics</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="nav-menu">
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#academics">Academics</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <!-- Bola "?": klik untuk menggelinding ke kiri dan membuka menu -->
+      <button class="nav-ball" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-ball-face">?</span>
+      </button>
+    </div>
   </header>
 
   <main>
