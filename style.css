@@ -78,7 +78,8 @@ img { max-width: 100%; display: block; }
 }
 .nav-menu.open .nav-ball { transform: translateX(calc(-1 * var(--roll))) rotate(calc(-1 * var(--spin))); }
 .nav-menu.open .nav-links { clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; }
-.nav-menu:not(.open) .nav-ball { animation: ball-bounce 2.4s ease-in-out 1.2s infinite; }
+/* pantulan dipasang di isi bola, bukan di bola, supaya tidak bentrok dengan transisi gelinding */
+.nav-menu:not(.open) .nav-ball-face { animation: ball-bounce 2.4s ease-in-out 1.2s infinite; }
 @keyframes ball-bounce {
   0%, 70%, 100% { transform: translateY(0); }
   80% { transform: translateY(-6px); }
@@ -177,7 +178,7 @@ img { max-width: 100%; display: block; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .nav-ball, .nav-links { transition: none; }
-  .nav-menu:not(.open) .nav-ball { animation: none; }
+  .nav-menu:not(.open) .nav-ball-face { animation: none; }
 }
 
 /* RESPONSIVE */
