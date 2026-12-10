@@ -92,6 +92,8 @@ img { max-width: 100%; display: block; }
   position: relative;
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center;
   padding: 6rem 6vw 6rem;
+  min-height: calc(100vh - 66px);   /* hero mengisi layar, About Me tidak mengintip */
+  min-height: calc(100svh - 66px);
   border-top: 3px solid var(--navy);      /* batas atas, sama dengan bawah */
   border-bottom: 3px solid var(--navy);   /* batas bawah datar & tegas */
   background: linear-gradient(135deg, #FFFFFF 0%, #EDEDED 45%, #BDBDBD 100%);
