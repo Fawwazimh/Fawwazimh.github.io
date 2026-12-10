@@ -181,6 +181,7 @@ img { max-width: 100%; display: block; }
 .course-tab:hover { background: var(--lime); }
 .course-tab[aria-selected="true"] { background: var(--navy); color: var(--cream); }
 .course-tab:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.course-panel[hidden] { display: none; }
 .course-panel:not([hidden]) { animation: panel-in .35s ease; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .course .code { display: block; font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--water); }
