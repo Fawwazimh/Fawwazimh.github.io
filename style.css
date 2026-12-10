@@ -182,6 +182,9 @@ img { max-width: 100%; display: block; }
   transition: transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s;
 }
 .chips li:hover { transform: scale(1.08); box-shadow: var(--shadow); }
+.chips li.has-link { padding: 0; }
+.chips li.has-link a { display: block; padding: .4rem .8rem; }
+.chip-arrow { margin-left: .3rem; font-size: .8em; color: var(--accent); }
 
 /* COURSES */
 .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
