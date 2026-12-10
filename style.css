@@ -91,6 +91,7 @@ img { max-width: 100%; display: block; }
   position: relative;
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center;
   padding: 6rem 6vw 6rem;
+  border-top: 3px solid var(--navy);      /* batas atas, sama dengan bawah */
   border-bottom: 3px solid var(--navy);   /* batas bawah datar & tegas */
   background: linear-gradient(135deg, var(--lime) 0%, var(--cream) 45%, var(--sky) 100%);
   color: var(--navy);
@@ -169,8 +170,19 @@ img { max-width: 100%; display: block; }
 /* COURSES */
 .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 .course { padding: 1rem 1.25rem; background: #fff; border: 1px solid #e4e2cf; border-left: 4px solid var(--sky); border-radius: 10px; font-weight: 500; }
-.course-term { font-size: 1rem; font-family: "JetBrains Mono", monospace; color: var(--water); margin: 2rem 0 .9rem; }
-#academics .section-title + .course-term { margin-top: 2rem; }
+.course-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.course-tab {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: .55rem 1.2rem; border-radius: 0;
+  border: 2px solid var(--navy); background: transparent; color: var(--navy);
+  transition: background .2s, color .2s;
+}
+.course-tab small { font-weight: 500; opacity: .75; }
+.course-tab:hover { background: var(--lime); }
+.course-tab[aria-selected="true"] { background: var(--navy); color: var(--cream); }
+.course-tab:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.course-panel:not([hidden]) { animation: panel-in .35s ease; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .course .code { display: block; font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--water); }
 
 /* PROJECTS */

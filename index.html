@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <header class="nav">
@@ -102,8 +102,13 @@
     <!-- ACADEMICS -->
     <section id="academics" class="section">
       <h2 class="section-title">Relevant Coursework</h2>
-      <h3 class="course-term">Semester 5 · Current</h3>
-      <div class="course-grid">
+      <div class="course-tabs" role="tablist" aria-label="Coursework by semester">
+        <button class="course-tab" role="tab" id="tab-sem5" aria-controls="sem5" aria-selected="true">Semester 5 <small>(current)</small></button>
+        <button class="course-tab" role="tab" id="tab-sem4" aria-controls="sem4" aria-selected="false" tabindex="-1">Semester 4</button>
+        <button class="course-tab" role="tab" id="tab-sem3" aria-controls="sem3" aria-selected="false" tabindex="-1">Semester 3</button>
+        <button class="course-tab" role="tab" id="tab-sem2" aria-controls="sem2" aria-selected="false" tabindex="-1">Semester 2</button>
+      </div>
+      <div class="course-grid course-panel" role="tabpanel" id="sem5" aria-labelledby="tab-sem5">
         <div class="course"><span class="code">SA3101</span>Irrigation Systems and Engineering</div>
         <div class="course"><span class="code">SA3102</span>River Engineering</div>
         <div class="course"><span class="code">SA3105</span>Drainage Engineering</div>
@@ -114,8 +119,7 @@
         <div class="course"><span class="code">SA4111</span>Construction Management of Hydraulic Structures</div>
         <div class="course"><span class="code">WI2022</span>Project Management</div>
       </div>
-      <h3 class="course-term">Semester 4</h3>
-      <div class="course-grid">
+      <div class="course-grid course-panel" role="tabpanel" id="sem4" aria-labelledby="tab-sem4" hidden>
         <div class="course"><span class="code">SA2201</span>Engineering Mathematics</div>
         <div class="course"><span class="code">SA2202</span>Hydrological Engineering</div>
         <div class="course"><span class="code">SA2203</span>Hydraulics</div>
@@ -124,8 +128,7 @@
         <div class="course"><span class="code">SA3203</span>Soil Science</div>
         <div class="course"><span class="code">SA4212</span>Reservoir and Lake Protection and Restoration</div>
       </div>
-      <h3 class="course-term">Semester 3</h3>
-      <div class="course-grid">
+      <div class="course-grid course-panel" role="tabpanel" id="sem3" aria-labelledby="tab-sem3" hidden>
         <div class="course"><span class="code">SA2101</span>Mathematics and Statistics</div>
         <div class="course"><span class="code">SA2102</span>Fluid Mechanics</div>
         <div class="course"><span class="code">SA2103</span>Statics</div>
@@ -134,8 +137,7 @@
         <div class="course"><span class="code">SA2106</span>Freshwater Ecosystems</div>
         <div class="course"><span class="code">WF2001</span>Engineering Drawing</div>
       </div>
-      <h3 class="course-term">Semester 2</h3>
-      <div class="course-grid">
+      <div class="course-grid course-panel" role="tabpanel" id="sem2" aria-labelledby="tab-sem2" hidden>
         <div class="course"><span class="code">SA1201</span>Hydrology</div>
         <div class="course"><span class="code">SA1202</span>Geology</div>
         <div class="course"><span class="code">MA1201</span>Mathematics IIA (Science and Engineering)</div>
@@ -215,6 +217,6 @@
     <p>© <span id="year"></span> Fawwazi Maseeha Hakim · Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</p>
   </footer>
 
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>

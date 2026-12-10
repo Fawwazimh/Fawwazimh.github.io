@@ -137,3 +137,23 @@ if (canHover) {
   hero.addEventListener("mouseleave", () => { pointer = null; requestMagnify(); });
   window.addEventListener("scroll", requestMagnify, { passive: true });
 }
+
+// ===== Tab mata kuliah per semester =====
+const courseTabs = [...document.querySelectorAll(".course-tab")];
+function selectTab(tab) {
+  courseTabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+courseTabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (e) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    const next = courseTabs[(i + step + courseTabs.length) % courseTabs.length];
+    selectTab(next); next.focus();
+  });
+});
