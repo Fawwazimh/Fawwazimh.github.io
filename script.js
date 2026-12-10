@@ -124,7 +124,7 @@ const lensLayer = document.createElement("div");
 lensLayer.className = "gallery-lens";
 lensLayer.setAttribute("aria-hidden", "true");
 pageGallery.after(lensLayer);
-const LENS_POOL = 40;
+const LENS_POOL = 70;
 const lenses = Array.from({ length: LENS_POOL }, () => {
   const el = document.createElement("div");
   el.className = "lens-tile";
@@ -132,9 +132,15 @@ const lenses = Array.from({ length: LENS_POOL }, () => {
   return { el, i: -1, on: false };
 });
 
-function magnify() {
+// Efek "jejak": tile yang ditinggal kursor tidak langsung kecil, tapi mengecil pelan (SHRINK_MS).
+const SHRINK_MS = 450;
+const live = new Map(); // indeks tile -> k yang sedang tampil (0..1)
+let lastT = 0;
+function magnify(t) {
   frame = 0;
-  const hits = [];
+  const dt = lastT ? Math.min(100, t - lastT) : 16;
+  lastT = t;
+  const target = new Map();
   if (pointer) {
     // posisi tile dihitung dari baris/kolom (tanpa membaca layout, jadi cepat)
     const c0 = Math.max(0, Math.floor((pointer.x - RADIUS) / (colW + GAP)));
@@ -148,12 +154,24 @@ function magnify() {
         const x = GAP + c * (colW + GAP), y = GAP + r * (TILE + GAP);
         let k = 1 - Math.hypot(pointer.x - x - colW / 2, pointer.y - y - TILE / 2) / RADIUS;
         if (k <= 0) continue;
-        k = k * k * (3 - 2 * k); // smoothstep
-        hits.push({ i, k, x, y });
+        target.set(i, k * k * (3 - 2 * k)); // smoothstep
       }
     }
-    hits.sort((p, q) => q.k - p.k);
   }
+  const step = dt / SHRINK_MS;
+  target.forEach((k, i) => { if (k > (live.get(i) || 0)) live.set(i, k); });
+  live.forEach((k, i) => {
+    const tk = target.get(i) || 0;
+    if (tk >= k) return;
+    const nk = Math.max(tk, k - step);
+    if (nk <= 0.001) live.delete(i); else live.set(i, nk);
+  });
+  const hits = [];
+  live.forEach((k, i) => {
+    const r = Math.floor(i / cols), c = i % cols;
+    hits.push({ i, k, x: GAP + c * (colW + GAP), y: GAP + r * (TILE + GAP) });
+  });
+  hits.sort((p, q) => q.k - p.k);
   lenses.forEach((L, j) => {
     const h = hits[j];
     if (!h) { if (L.on) { L.el.style.opacity = 0; L.on = false; } return; }
@@ -165,6 +183,8 @@ function magnify() {
     L.el.style.zIndex = Math.round(h.k * 100);
     L.on = true;
   });
+  // terus animasi selama masih ada tile yang sedang mengecil
+  if (live.size > target.size) requestMagnify(); else lastT = 0;
 }
 const requestMagnify = () => { if (!frame) frame = requestAnimationFrame(magnify); };
 
@@ -176,7 +196,7 @@ function maybeRebuild() {
     pageGallery.style.height = "0px";
     const H = document.documentElement.scrollHeight;
     pageGallery.style.height = lastH + "px";
-    if (Math.abs(H - lastH) > TILE || innerWidth !== lastW) { lastH = H; lastW = innerWidth; buildGallery(); lenses.forEach((L) => (L.i = -1)); }
+    if (Math.abs(H - lastH) > TILE || innerWidth !== lastW) { lastH = H; lastW = innerWidth; buildGallery(); live.clear(); lenses.forEach((L) => (L.i = -1)); }
   }, 200);
 }
 window.addEventListener("resize", maybeRebuild);
