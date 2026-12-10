@@ -84,7 +84,7 @@ const placeholderColors = [
 
 function buildGallery() {
   const cols = Math.max(1, Math.floor((hero.clientWidth - 3) / (84 + 3)));
-  const rows = Math.ceil((hero.clientHeight - 3) / (84 + 3));
+  const rows = Math.ceil((hero.clientHeight - 3) / (84 + 3)) + 1; // +1 baris: sampai tertutup gelombang
   const total = cols * rows;
   gallery.innerHTML = "";
   for (let i = 0; i < total; i++) {

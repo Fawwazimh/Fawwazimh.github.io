@@ -100,8 +100,9 @@ img { max-width: 100%; display: block; }
 
 /* --- Galeri foto latar bergaya dock Mac --- */
 .hero-gallery {
-  position: absolute; inset: 0; z-index: 0;
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
   display: grid;
+  align-content: start;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   grid-auto-rows: 84px;
   gap: 3px; padding: 3px;   /* rapat */
@@ -139,7 +140,7 @@ img { max-width: 100%; display: block; }
   border-color: var(--water); border-style: dashed;
   font-family: "JetBrains Mono", monospace; letter-spacing: .2em; color: var(--water);
 }
-.wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; }
+.wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 90px; z-index: 2; pointer-events: none; }
 .wave path { fill: var(--bg); }
 
 /* SECTIONS */
