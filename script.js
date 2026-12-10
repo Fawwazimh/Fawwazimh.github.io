@@ -69,7 +69,7 @@ document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.obs
 // ===== Galeri foto latar dengan efek dock Mac =====
 // Isi daftar ini dengan nama file foto di folder assets/gallery/ (mis. "assets/gallery/survei-sungai.jpg").
 // Selama masih kosong, kotak berwarna dipakai sebagai placeholder.
-const heroPhotos = Array.from({ length: 43 }, (_, i) =>
+const heroPhotos = Array.from({ length: 50 }, (_, i) =>
   `assets/gallery/foto-${String(i + 1).padStart(2, "0")}.jpg`
 );
 
