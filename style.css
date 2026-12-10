@@ -142,7 +142,10 @@ img { max-width: 100%; display: block; }
 .hero-photo { display: flex; justify-content: center; }
 .hero-photo img, .photo-placeholder {
   width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%;
-  object-fit: cover; border: 6px solid #111;
+  object-fit: cover; border: 0;
+  /* tepi lembut, menyatu dengan latar */
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%);
 }
 .photo-placeholder {
   display: grid; place-items: center;
