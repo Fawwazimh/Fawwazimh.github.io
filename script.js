@@ -107,7 +107,7 @@ function buildGallery() {
     const fade = Math.pow(Math.max(0, 1 - y / H), 1.6); // 1 di atas -> 0 di bawah
     const tile = document.createElement("div");
     tile.className = "hero-tile";
-    tile.style.setProperty("--tile-bg", `url("${heroPhotos[photoIndex(i, cols)]}")`);
+    tile.style.setProperty("--tile-bg", `url("${heroPhotos[photoIndex(i, cols)]}?g=1")`);
     base[i] = TOP_OPACITY * fade;
     peak[i] = base[i] + (TOP_HOVER - TOP_OPACITY) * fade + .04;
     tile.style.setProperty("--o", base[i].toFixed(3));
