@@ -85,7 +85,7 @@ img { max-width: 100%; display: block; }
 .nav-menu.open .nav-ball { transform: translateX(calc(-1 * var(--roll))) rotate(calc(-1 * var(--spin))); }
 .nav-menu.open .nav-links { clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; }
 /* pantulan dipasang di isi bola, bukan di bola, supaya tidak bentrok dengan transisi gelinding */
-.nav-menu:not(.open) .nav-ball-face { animation: ball-bounce 1.1s ease-in-out .6s infinite; }
+.nav-menu:not(.open) .nav-ball-face { animation: ball-bounce .6s ease-in-out .3s infinite; }
 @keyframes ball-bounce {
   0%, 55%, 100% { transform: translateY(0); }
   25% { transform: translateY(-7px); }
