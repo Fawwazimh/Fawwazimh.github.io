@@ -253,3 +253,4 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 }
 
 .flag { display: inline-block; vertical-align: -2px; margin-left: .35rem; border: 1px solid #ccc; border-radius: 2px; }
+.name-accent { color: var(--accent); }
