@@ -1,7 +1,7 @@
-// Tahun otomatis di footer
+// Auto-update footer year
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Menu mobile
+// Mobile menu
 const toggle = document.querySelector(".nav-toggle");
 const links = document.querySelector(".nav-links");
 toggle.addEventListener("click", () => {
@@ -15,7 +15,7 @@ links.querySelectorAll("a").forEach((a) =>
   })
 );
 
-// Animasi muncul saat scroll
+// Reveal-on-scroll animation
 const revealTargets = document.querySelectorAll(
   ".section-title, .about-grid, .skill-card, .course, .project-card, .contact-item"
 );
@@ -33,7 +33,7 @@ const revealObserver = new IntersectionObserver(
 );
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// Tandai menu aktif sesuai section yang terlihat
+// Highlight the nav link of the visible section
 const navAnchors = document.querySelectorAll(".nav-links a");
 const sectionObserver = new IntersectionObserver(
   (entries) => {
