@@ -84,6 +84,25 @@ img { max-width: 100%; display: block; }
 }
 .nav-menu.open .nav-ball { transform: translateX(calc(-1 * var(--roll))) rotate(calc(-1 * var(--spin))); }
 .nav-menu.open .nav-links { clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; }
+/* Pin bowling di ujung kiri lintasan bola */
+.nav-pins {
+  position: absolute; right: calc(100% + 6px); bottom: calc(50% - var(--ball) / 2);
+  display: flex; align-items: flex-end; gap: 3px; pointer-events: none;
+}
+.pin {
+  fill: #fff; stroke: var(--navy); stroke-width: 1.6; stroke-linejoin: round;
+  transform-origin: 30% 100%;
+  /* saat bola kembali: berdiri lagi diam-diam, lalu muncul dari opacity rendah ke penuh */
+  transition: transform 0s linear calc(var(--speed) + .05s), opacity .7s ease calc(var(--speed) + .05s);
+}
+.pin-stripe { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.nav-menu.open .pin {
+  opacity: 0;
+  transition: transform .45s cubic-bezier(.5,0,.75,.4) var(--hit), opacity .5s ease calc(var(--hit) + .2s);
+}
+.nav-menu.open .pin:nth-child(3) { --hit: .72s; transform: translate(-4px, 2px) rotate(-84deg); }
+.nav-menu.open .pin:nth-child(2) { --hit: .8s;  transform: translate(-7px, 3px) rotate(-96deg); }
+.nav-menu.open .pin:nth-child(1) { --hit: .88s; transform: translate(-12px, 4px) rotate(-78deg); }
 /* pantulan dipasang di isi bola, bukan di bola, supaya tidak bentrok dengan transisi gelinding */
 .nav-menu:not(.open) .nav-ball-face { animation: ball-bounce .6s ease-in-out .3s infinite; }
 @keyframes ball-bounce {
@@ -241,7 +260,7 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .nav-ball, .nav-links { transition: none; }
+  .nav-ball, .nav-links, .pin, .nav-menu.open .pin { transition: none; }
   .course-tab:hover, a.course:hover { transform: none; }
   .hero-tile { transition: none; }
   .nav-menu:not(.open) .nav-ball-face { animation: none; }
@@ -253,6 +272,7 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
   .nav-menu { position: static; padding-left: 0; }
   .nav-ball { position: relative; right: auto; top: auto; margin-top: 0; }
   .nav-menu.open .nav-ball { transform: rotate(-360deg); }
+  .nav-pins { display: none; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; gap: 0; background: var(--cream); border-bottom: 1px solid #dddddd;
