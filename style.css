@@ -149,6 +149,8 @@ img { max-width: 100%; display: block; }
 /* SECTIONS */
 .section { padding: 5rem 6vw; }
 .section-alt { background: var(--foam); }
+#skills { position: relative; overflow: hidden; }
+#skills > :not(.hero-gallery) { position: relative; z-index: 1; }
 .section-title { font-size: 2rem; color: var(--navy); margin-bottom: .5rem; position: relative; }
 .section-title::after { content: ""; display: block; width: 56px; height: 4px; margin-top: .6rem; border-radius: 2px; background: var(--accent); }
 .section-sub { color: var(--muted); margin: 1rem 0 2rem; }
