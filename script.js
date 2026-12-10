@@ -90,8 +90,8 @@ function photoIndex(i, cols) {
 }
 
 function buildGallery() {
-  const cols = Math.max(1, Math.floor((hero.clientWidth - 3) / (84 + 3)));
-  const rows = Math.ceil((hero.clientHeight - 3) / (84 + 3)) + 1; // +1 baris: sampai tertutup gelombang
+  const cols = Math.max(1, Math.floor((hero.clientWidth - 3) / (64 + 3)));
+  const rows = Math.ceil((hero.clientHeight - 3) / (64 + 3)) + 1; // +1 baris: sampai tertutup gelombang
   const total = cols * rows;
   gallery.innerHTML = "";
   for (let i = 0; i < total; i++) {
@@ -105,8 +105,8 @@ function buildGallery() {
   }
 }
 
-const RADIUS = 200;     // jangkauan efek (px)
-const MAX_SCALE = 1.6;  // ukuran foto tepat di bawah kursor
+const RADIUS = 160;     // jangkauan efek (px)
+const MAX_SCALE = 1.8;  // ukuran foto tepat di bawah kursor
 const MAX_OPACITY = .55;
 const BASE_OPACITY = .14;
 let pointer = null, frame = 0;
