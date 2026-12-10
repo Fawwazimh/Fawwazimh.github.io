@@ -147,7 +147,7 @@ img { max-width: 100%; display: block; }
 .section { padding: 5rem 6vw; }
 .section-alt { background: var(--foam); }
 .section-title { font-size: 2rem; color: var(--navy); margin-bottom: .5rem; position: relative; }
-.section-title::after { content: ""; display: block; width: 56px; height: 4px; margin-top: .6rem; border-radius: 2px; background: var(--aqua); }
+.section-title::after { content: ""; display: block; width: 56px; height: 4px; margin-top: .6rem; border-radius: 2px; background: #1DCED8; }
 .section-sub { color: var(--muted); margin: 1rem 0 2rem; }
 .section > .section-title + * { margin-top: 2rem; }
 .section > .section-title + .section-sub { margin-top: 1rem; }
