@@ -91,7 +91,7 @@ function buildGallery() {
     const tile = document.createElement("div");
     tile.className = "hero-tile";
     const bg = heroPhotos.length
-      ? `url("${heroPhotos[(i * 7) % heroPhotos.length]}")`
+      ? `url("${heroPhotos[(i + Math.floor(i / cols) * 4) % heroPhotos.length]}")`
       : placeholderColors[i % placeholderColors.length];
     tile.style.setProperty("--tile-bg", bg);
     gallery.appendChild(tile);
