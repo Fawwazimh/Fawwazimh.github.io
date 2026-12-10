@@ -89,8 +89,8 @@ function photoIndex(i, cols) {
 
 // Satu galeri untuk seluruh halaman: makin ke bawah makin pudar
 const pageGallery = document.querySelector(".page-gallery");
-let tiles = [], base = [], peak = [], cols = 1, colW = TILE;
-let pointer = null, frame = 0, active = new Set();
+let tiles = [], base = [], peak = [], tileUrl = [], cols = 1, colW = TILE;
+let pointer = null, frame = 0;
 
 function buildGallery() {
   pageGallery.style.height = "0px";
@@ -101,13 +101,14 @@ function buildGallery() {
   colW = (W - 2 * GAP - (cols - 1) * GAP) / cols;
   const rows = Math.ceil(H / (TILE + GAP));
   const frag = document.createDocumentFragment();
-  tiles = []; base = []; peak = []; active = new Set();
+  tiles = []; base = []; peak = []; tileUrl = [];
   for (let i = 0; i < cols * rows; i++) {
     const y = Math.floor(i / cols) * (TILE + GAP);
     const fade = Math.pow(Math.max(0, 1 - y / H), 1.6); // 1 di atas -> 0 di bawah
     const tile = document.createElement("div");
     tile.className = "hero-tile";
-    tile.style.setProperty("--tile-bg", `url("${heroPhotos[photoIndex(i, cols)]}?g=1")`);
+    tileUrl[i] = `url("${heroPhotos[photoIndex(i, cols)]}?g=1")`;
+    tile.style.setProperty("--tile-bg", tileUrl[i]);
     base[i] = TOP_OPACITY * fade;
     peak[i] = base[i] + (TOP_HOVER - TOP_OPACITY) * fade + .04;
     tile.style.setProperty("--o", base[i].toFixed(3));
@@ -117,39 +118,53 @@ function buildGallery() {
   pageGallery.replaceChildren(frag);
 }
 
-function setTile(i, k) {
-  const t = tiles[i];
-  t.style.setProperty("--s", (1 + (MAX_SCALE - 1) * k).toFixed(3));
-  t.style.setProperty("--o", (base[i] + (peak[i] - base[i]) * k).toFixed(3));
-  t.style.zIndex = k > 0 ? Math.round(k * 10) : "";
-}
+// Efek kaca pembesar: foto latar TIDAK diubah (cukup digambar sekali).
+// Yang bergerak hanya ~40 "lensa" kecil di atasnya, jadi ringan di laptop lemah.
+const lensLayer = document.createElement("div");
+lensLayer.className = "gallery-lens";
+lensLayer.setAttribute("aria-hidden", "true");
+pageGallery.after(lensLayer);
+const LENS_POOL = 40;
+const lenses = Array.from({ length: LENS_POOL }, () => {
+  const el = document.createElement("div");
+  el.className = "lens-tile";
+  lensLayer.appendChild(el);
+  return { el, i: -1, on: false };
+});
 
 function magnify() {
   frame = 0;
-  const next = new Set();
+  const hits = [];
   if (pointer) {
-    // posisi tile dihitung dari baris/kolom (tanpa getBoundingClientRect, jadi ringan)
-    const reach = RADIUS * 1.5;
-    const c0 = Math.max(0, Math.floor((pointer.x - reach) / (colW + GAP)));
-    const c1 = Math.min(cols - 1, Math.floor((pointer.x + reach) / (colW + GAP)));
-    const r0 = Math.max(0, Math.floor((pointer.y - reach) / (TILE + GAP)));
-    const r1 = Math.floor((pointer.y + reach) / (TILE + GAP));
+    // posisi tile dihitung dari baris/kolom (tanpa membaca layout, jadi cepat)
+    const c0 = Math.max(0, Math.floor((pointer.x - RADIUS) / (colW + GAP)));
+    const c1 = Math.min(cols - 1, Math.floor((pointer.x + RADIUS) / (colW + GAP)));
+    const r0 = Math.max(0, Math.floor((pointer.y - RADIUS) / (TILE + GAP)));
+    const r1 = Math.floor((pointer.y + RADIUS) / (TILE + GAP));
     for (let r = r0; r <= r1; r++) {
       for (let c = c0; c <= c1; c++) {
         const i = r * cols + c;
         if (i >= tiles.length) continue;
-        const cx = GAP + c * (colW + GAP) + colW / 2;
-        const cy = GAP + r * (TILE + GAP) + TILE / 2;
-        let k = Math.max(0, 1 - Math.hypot(pointer.x - cx, pointer.y - cy) / RADIUS);
+        const x = GAP + c * (colW + GAP), y = GAP + r * (TILE + GAP);
+        let k = 1 - Math.hypot(pointer.x - x - colW / 2, pointer.y - y - TILE / 2) / RADIUS;
         if (k <= 0) continue;
-        k = k * k * (3 - 2 * k); // smoothstep, transisi lebih halus
-        setTile(i, k);
-        next.add(i);
+        k = k * k * (3 - 2 * k); // smoothstep
+        hits.push({ i, k, x, y });
       }
     }
+    hits.sort((p, q) => q.k - p.k);
   }
-  active.forEach((i) => { if (!next.has(i) && tiles[i]) setTile(i, 0); });
-  active = next;
+  lenses.forEach((L, j) => {
+    const h = hits[j];
+    if (!h) { if (L.on) { L.el.style.opacity = 0; L.on = false; } return; }
+    if (L.i !== h.i) { L.el.style.backgroundImage = tileUrl[h.i]; L.i = h.i; }
+    const s = 1 + (MAX_SCALE - 1) * h.k;
+    L.el.style.width = colW + "px";
+    L.el.style.transform = `translate3d(${h.x}px, ${h.y}px, 0) scale(${s.toFixed(3)})`;
+    L.el.style.opacity = (base[h.i] + (peak[h.i] - base[h.i]) * h.k).toFixed(3);
+    L.el.style.zIndex = Math.round(h.k * 100);
+    L.on = true;
+  });
 }
 const requestMagnify = () => { if (!frame) frame = requestAnimationFrame(magnify); };
 
@@ -161,7 +176,7 @@ function maybeRebuild() {
     pageGallery.style.height = "0px";
     const H = document.documentElement.scrollHeight;
     pageGallery.style.height = lastH + "px";
-    if (Math.abs(H - lastH) > TILE || innerWidth !== lastW) { lastH = H; lastW = innerWidth; buildGallery(); }
+    if (Math.abs(H - lastH) > TILE || innerWidth !== lastW) { lastH = H; lastW = innerWidth; buildGallery(); lenses.forEach((L) => (L.i = -1)); }
   }, 200);
 }
 window.addEventListener("resize", maybeRebuild);

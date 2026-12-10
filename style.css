@@ -121,10 +121,14 @@ img { max-width: 100%; display: block; }
   border-radius: 0;   /* sudut lancip; foto sudah hitam-putih di file-nya (lebih ringan dari CSS filter) */
   background: center / cover no-repeat var(--tile-bg, #ddd);
   opacity: var(--o);
-  transform: scale(var(--s));
-  transition: transform .08s linear, opacity .08s linear;
 }
-.hero-tile[style*="z-index"] { box-shadow: 0 6px 18px rgba(0, 0, 0, .2); }
+.gallery-lens { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.lens-tile {
+  position: absolute; top: 0; left: 0; height: 48px; opacity: 0;
+  background: center / cover no-repeat #ddd;
+  transform-origin: center; will-change: transform, opacity;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+}
 .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.1; margin-bottom: 1.25rem; }
 .lead { font-size: 1.1rem; color: var(--blue); max-width: 38rem; margin-bottom: 2rem; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
