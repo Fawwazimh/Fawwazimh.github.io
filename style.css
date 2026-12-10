@@ -227,8 +227,8 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 
 /* CONTACT */
 .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-.contact-item { padding: 1.25rem; background: #fff; border-radius: var(--radius); border: 1px solid #e3e3e3; transition: border-color .2s, box-shadow .2s; word-break: break-word; }
-.contact-item:hover { border-color: var(--sky); box-shadow: var(--shadow); }
+.contact-item { padding: 1.25rem; background: #fff; border-radius: 10px; border: 1px solid #e3e3e3; border-left: 4px solid var(--accent); transition: transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s; word-break: break-word; }
+.contact-item:hover { transform: scale(1.05); box-shadow: var(--shadow); }
 .contact-item.placeholder { color: var(--muted); border-style: dashed; }
 .contact-label { display: block; font-weight: 600; color: var(--navy); }
 
