@@ -65,3 +65,73 @@ const sectionObserver = new IntersectionObserver(
   { rootMargin: "-45% 0px -50% 0px" }
 );
 document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.observe(s));
+
+// ===== Galeri foto latar dengan efek dock Mac =====
+// Isi daftar ini dengan nama file foto di folder assets/gallery/ (mis. "assets/gallery/survei-sungai.jpg").
+// Selama masih kosong, kotak berwarna dipakai sebagai placeholder.
+const heroPhotos = [];
+
+const hero = document.querySelector(".hero");
+const gallery = document.querySelector(".hero-gallery");
+const placeholderColors = [
+  "linear-gradient(135deg, #83D7EA, #EDF7BD)",
+  "linear-gradient(135deg, #1F7A93, #83D7EA)",
+  "linear-gradient(135deg, #EDF7BD, #F0EFE0)",
+  "linear-gradient(135deg, #2B5468, #1F7A93)",
+];
+
+function buildGallery() {
+  const cols = Math.max(1, Math.floor((hero.clientWidth - 18) / (120 + 18)));
+  const rows = Math.ceil((hero.clientHeight - 18) / (120 + 18));
+  const total = cols * rows;
+  gallery.innerHTML = "";
+  for (let i = 0; i < total; i++) {
+    const tile = document.createElement("div");
+    tile.className = "hero-tile";
+    const bg = heroPhotos.length
+      ? `url("${heroPhotos[i % heroPhotos.length]}")`
+      : placeholderColors[i % placeholderColors.length];
+    tile.style.setProperty("--tile-bg", bg);
+    gallery.appendChild(tile);
+  }
+}
+
+const RADIUS = 260;     // jangkauan efek (px)
+const MAX_SCALE = 1.6;  // ukuran foto tepat di bawah kursor
+const MAX_OPACITY = .55;
+const BASE_OPACITY = .14;
+let pointer = null, frame = 0;
+
+function magnify() {
+  frame = 0;
+  gallery.querySelectorAll(".hero-tile").forEach((tile) => {
+    let k = 0;
+    if (pointer) {
+      const r = tile.getBoundingClientRect();
+      // pakai posisi asli (tanpa skala) supaya tidak "goyang"
+      const s = parseFloat(tile.style.getPropertyValue("--s")) || 1;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const d = Math.hypot(pointer.x - cx, pointer.y - cy) / Math.sqrt(s);
+      k = Math.max(0, 1 - d / RADIUS);
+      k = k * k * (3 - 2 * k); // smoothstep, transisi lebih halus
+    }
+    tile.style.setProperty("--s", (1 + (MAX_SCALE - 1) * k).toFixed(3));
+    tile.style.setProperty("--o", (BASE_OPACITY + (MAX_OPACITY - BASE_OPACITY) * k).toFixed(3));
+    tile.style.zIndex = k > 0 ? Math.round(k * 10) : "";
+  });
+}
+function requestMagnify() { if (!frame) frame = requestAnimationFrame(magnify); }
+
+buildGallery();
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(buildGallery, 200);
+});
+
+const canHover = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+if (canHover) {
+  hero.addEventListener("mousemove", (e) => { pointer = { x: e.clientX, y: e.clientY }; requestMagnify(); });
+  hero.addEventListener("mouseleave", () => { pointer = null; requestMagnify(); });
+  window.addEventListener("scroll", requestMagnify, { passive: true });
+}
