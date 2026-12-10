@@ -77,16 +77,15 @@ img { max-width: 100%; display: block; }
 .nav-ball:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .nav-ball-face {
   display: grid; place-items: center; width: 100%; height: 100%;
-  font-weight: 700; font-size: 1.35rem; color: var(--accent);
+  font-weight: 700; font-size: 1.35rem; color: var(--navy);
 }
 .nav-menu.open .nav-ball { transform: translateX(calc(-1 * var(--roll))) rotate(calc(-1 * var(--spin))); }
 .nav-menu.open .nav-links { clip-path: inset(0 0 0 0); opacity: 1; pointer-events: auto; }
 /* pantulan dipasang di isi bola, bukan di bola, supaya tidak bentrok dengan transisi gelinding */
-.nav-menu:not(.open) .nav-ball-face { animation: ball-bounce 2.4s ease-in-out 1.2s infinite; }
+.nav-menu:not(.open) .nav-ball-face { animation: ball-bounce 1.1s ease-in-out .6s infinite; }
 @keyframes ball-bounce {
-  0%, 70%, 100% { transform: translateY(0); }
-  80% { transform: translateY(-6px); }
-  90% { transform: translateY(0); }
+  0%, 55%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-7px); }
 }
 
 /* HERO */
@@ -251,3 +250,5 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
   .lead { margin-inline: auto; }
   .about-grid { grid-template-columns: 1fr; }
 }
+
+.flag { display: inline-block; vertical-align: -2px; margin-left: .35rem; border: 1px solid #ccc; border-radius: 2px; }
