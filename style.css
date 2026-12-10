@@ -66,7 +66,7 @@ img { max-width: 100%; display: block; }
   margin-top: calc(var(--ball) / -2);
   border: 0; border-radius: 50%; cursor: pointer;
   background: transparent;
-  border: 2.5px solid var(--accent);   /* lingkaran polos, warna sama dengan tanda ? */
+  border: 2.5px solid var(--navy);   /* lingkaran polos, warna sama dengan tanda ? */
   transform: translateX(0) rotate(0deg);
   transition: transform var(--speed) cubic-bezier(.45,.05,.25,1), background .2s;
   z-index: 1;
@@ -100,7 +100,7 @@ img { max-width: 100%; display: block; }
   color: var(--navy);
   overflow: hidden;
 }
-.eyebrow { font-family: "JetBrains Mono", monospace; font-size: 1.05rem; font-weight: 500; color: var(--accent); letter-spacing: .04em; margin-bottom: .75rem; }
+.eyebrow { font-family: "JetBrains Mono", monospace; font-size: 1.05rem; font-weight: 500; color: #091540; letter-spacing: .04em; margin-bottom: .75rem; }
 .hero-text, .hero-photo { position: relative; z-index: 1; }
 
 /* --- Galeri foto latar bergaya dock Mac --- */
