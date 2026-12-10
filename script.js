@@ -82,6 +82,13 @@ const placeholderColors = [
   "linear-gradient(135deg, #2B5468, #1F7A93)",
 ];
 
+// Urutan foto: semua foto dipakai merata, dan foto yang sama tidak bersebelahan
+function photoIndex(i, cols) {
+  const n = heroPhotos.length;
+  const shift = cols % n === 0 ? Math.floor(i / cols) : 0; // cegah satu kolom berisi foto yang sama
+  return (i + shift) % n;
+}
+
 function buildGallery() {
   const cols = Math.max(1, Math.floor((hero.clientWidth - 3) / (84 + 3)));
   const rows = Math.ceil((hero.clientHeight - 3) / (84 + 3)) + 1; // +1 baris: sampai tertutup gelombang
@@ -91,7 +98,7 @@ function buildGallery() {
     const tile = document.createElement("div");
     tile.className = "hero-tile";
     const bg = heroPhotos.length
-      ? `url("${heroPhotos[(i + Math.floor(i / cols) * 4) % heroPhotos.length]}")`
+      ? `url("${heroPhotos[photoIndex(i, cols)]}")`
       : placeholderColors[i % placeholderColors.length];
     tile.style.setProperty("--tile-bg", bg);
     gallery.appendChild(tile);
