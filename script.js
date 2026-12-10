@@ -76,7 +76,7 @@ const heroPhotos = Array.from({ length: 43 }, (_, i) =>
 const TILE = 48, GAP = 1;
 const RADIUS = 140;       // jangkauan efek (px)
 const MAX_SCALE = 2.1;    // ukuran foto tepat di bawah kursor
-const TOP_OPACITY = .16;  // opacity foto paling atas halaman
+const TOP_OPACITY = .18;  // opacity foto paling atas halaman
 const TOP_HOVER = .55;    // opacity maksimum saat disorot (paling atas)
 const canHover = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
 
@@ -104,7 +104,7 @@ function buildGallery() {
   tiles = []; base = []; peak = []; tileUrl = [];
   for (let i = 0; i < cols * rows; i++) {
     const y = Math.floor(i / cols) * (TILE + GAP);
-    const fade = Math.pow(Math.max(0, 1 - y / H), 1.6); // 1 di atas -> 0 di bawah
+    const fade = Math.max(0, 1 - y / H); // turun merata: 1 di atas -> 0 di bawah
     const tile = document.createElement("div");
     tile.className = "hero-tile";
     tileUrl[i] = `url("${heroPhotos[photoIndex(i, cols)]}?g=1")`;
