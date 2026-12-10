@@ -274,7 +274,7 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 .photo-band { position: relative; height: 0; pointer-events: none; }
 .photo-band img {
   position: absolute; left: 3vw; bottom: -74px;   /* kotak antara teks About dan judul Skills (~30px di atas judul) */
-  width: min(380px, 80vw); height: 345px; object-fit: cover; opacity: .35;
+  width: min(380px, 80vw); height: 345px; object-fit: cover; opacity: .45;
   -webkit-mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
 }
