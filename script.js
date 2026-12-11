@@ -73,9 +73,9 @@ const heroPhotos = Array.from({ length: 50 }, (_, i) =>
   `assets/gallery/foto-${String(i + 1).padStart(2, "0")}.jpg`
 );
 
-const TILE = 48, GAP = 1;
+const TILE = 40, GAP = 1;
 const RADIUS = 140;       // jangkauan efek (px)
-const MAX_SCALE = 1.47;   // ukuran foto tepat di bawah kursor (70% dari 2.1)
+const MAX_SCALE = 1.2;    // ukuran foto tepat di bawah kursor
 const TOP_OPACITY = .30;  // opacity foto paling atas halaman
 const TOP_HOVER = .55;    // opacity maksimum saat disorot (paling atas)
 const canHover = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;

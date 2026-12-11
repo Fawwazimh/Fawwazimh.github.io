@@ -129,8 +129,8 @@ img { max-width: 100%; display: block; }
   position: absolute; top: 0; left: 0; right: 0; z-index: 0; overflow: hidden;
   display: grid;
   align-content: start;
-  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-  grid-auto-rows: 48px;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  grid-auto-rows: 40px;
   gap: 1px; padding: 1px;   /* rapat */
   pointer-events: none;
 }
@@ -143,7 +143,7 @@ img { max-width: 100%; display: block; }
 }
 .gallery-lens { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 0; pointer-events: none; }
 .lens-tile {
-  position: absolute; top: 0; left: 0; height: 48px; opacity: 0;
+  position: absolute; top: 0; left: 0; height: 40px; opacity: 0;
   background: center / cover no-repeat #ddd;
   transform-origin: center; will-change: transform, opacity;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
@@ -347,3 +347,6 @@ img.dd-ico { width: 18px; height: 18px; }
 .cv-dd { position: relative; z-index: 5; }
 .cv-panel { position: absolute; top: 100%; left: 0; }
 .cv-title .dd-caret { border-color: #111; }
+.cv-dd .cv-title { cursor: default; }
+.cv-dd .cv-title:hover { color: var(--navy); }
+.cv-dd .cv-panel { animation: none; }
