@@ -367,3 +367,8 @@ img.dd-ico { width: 18px; height: 18px; }
 .nav-menu.open::after { transform: scaleX(1); }
 @media (max-width: 820px) { .nav-menu::after, .nav-menu::before { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-menu::after, .nav-menu::before { transition: none; } }
+/* HP: pratinjau CV ikut alur halaman (tidak melayang menumpuk kotak fakta) */
+@media (max-width: 820px) {
+  .cv-dd .cv-panel { position: static; margin-top: 1rem; }
+  .about-grid { row-gap: 2rem; }
+}
