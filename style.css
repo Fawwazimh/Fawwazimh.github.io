@@ -90,12 +90,13 @@ img { max-width: 100%; display: block; }
   display: flex; align-items: flex-end; gap: 3px; pointer-events: none;
 }
 .pin {
-  fill: #fff; stroke: var(--navy); stroke-width: 1.6; stroke-linejoin: round;
+  fill: url(#pinShade); stroke: #8c8c8c; stroke-width: .9; stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.18));
   transform-origin: 30% 100%;
   /* saat bola kembali: berdiri lagi diam-diam, lalu muncul dari opacity rendah ke penuh */
   transition: transform 0s linear calc(var(--speed) + .05s), opacity .7s ease calc(var(--speed) + .05s);
 }
-.pin-stripe { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.pin-gloss { fill: #fff; stroke: none; opacity: .9; }
 .nav-menu.open .pin {
   opacity: 0;
   transition: transform .45s cubic-bezier(.5,0,.75,.4) var(--hit), opacity .5s ease calc(var(--hit) + .2s);
