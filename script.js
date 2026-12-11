@@ -116,6 +116,30 @@ function buildGallery() {
     frag.appendChild(tile);
   }
   pageGallery.replaceChildren(frag);
+  dimBehindName();
+}
+
+// Foto latar di belakang nama (h1 hero) dibuat lebih redup supaya nama mudah dibaca
+const NAME_OPACITY = .18;
+const heroName = document.querySelector(".hero h1");
+function dimBehindName() {
+  if (!heroName || !tiles.length) return;
+  const g = pageGallery.getBoundingClientRect();
+  const h = heroName.getBoundingClientRect();
+  const pr = heroName.parentElement.getBoundingClientRect();
+  const top = h.top - g.top, bottom = h.bottom - g.top;
+  const left = h.left - g.left, right = Math.max(h.right, pr.right) - g.left;
+  for (let i = 0; i < tiles.length; i++) {
+    const r = Math.floor(i / cols), c = i % cols;
+    const x = GAP + c * (colW + GAP), y = GAP + r * (TILE + GAP);
+    const inside = x + colW > left && x < right && y + TILE > top && y < bottom;
+    const o = inside ? Math.min(nameBase(i), NAME_OPACITY) : nameBase(i);
+    if (o !== base[i]) { base[i] = o; tiles[i].style.setProperty("--o", o.toFixed(3)); }
+  }
+}
+function nameBase(i) {
+  const y = Math.floor(i / cols) * (TILE + GAP);
+  return TOP_OPACITY * Math.max(0, 1 - y / parseFloat(pageGallery.style.height));
 }
 
 // Efek kaca pembesar: foto latar TIDAK diubah (cukup digambar sekali).
@@ -189,6 +213,7 @@ function magnify(t) {
 const requestMagnify = () => { if (!frame) frame = requestAnimationFrame(magnify); };
 
 buildGallery();
+if (document.fonts) document.fonts.ready.then(dimBehindName);
 let lastH = document.documentElement.scrollHeight, lastW = innerWidth, rebuildTimer;
 function maybeRebuild() {
   clearTimeout(rebuildTimer);
