@@ -273,3 +273,12 @@ function showNav() {
 const factDDs = [...document.querySelectorAll(".fact-dd")];
 factDDs.forEach((d) => d.addEventListener("toggle", () => { if (d.open) factDDs.forEach((o) => o !== d && (o.open = false)); }));
 document.addEventListener("click", (e) => { if (!e.target.closest(".fact-dd")) factDDs.forEach((d) => (d.open = false)); });
+
+// Klik "5th" di kotak fakta: buka tab Semester 5 lalu gulir ke Coursework
+document.querySelectorAll("[data-tab]").forEach((a) => a.addEventListener("click", (e) => {
+  const tab = document.getElementById(a.dataset.tab);
+  if (!tab) return;
+  e.preventDefault();
+  selectTab(tab);
+  (tab.closest("section") || tab).scrollIntoView({ behavior: "smooth", block: "start" });
+}));
