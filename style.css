@@ -350,14 +350,23 @@ img.dd-ico { width: 18px; height: 18px; }
 .cv-dd .cv-title { cursor: default; }
 .cv-dd .cv-title:hover { color: var(--navy); }
 .cv-dd .cv-panel { animation: none; }
-/* Garis lintasan bola: terbentang saat menu terbuka, tergulung kembali saat tertutup */
+/* Garis lintasan bola: terbentang saat menu terbuka, tergulung kembali saat tertutup.
+   ::after = bagian yang ikut bola (ujung kirinya selalu tepat di bawah titik tengah bola),
+   ::before = potongan pendek di bawah bola sampai ujung kanan. */
+.nav-menu::after, .nav-menu::before {
+  content: ""; position: absolute; top: calc(50% + var(--ball) / 2 - 2.5px);
+  height: 2.5px; background: var(--navy); pointer-events: none;
+}
 .nav-menu::after {
-  content: ""; position: absolute; right: 0; top: calc(50% + var(--ball) / 2 - 2.5px);
-  width: calc(var(--roll) + var(--ball) / 2); height: 2.5px; border-radius: 2px;
-  background: var(--navy); pointer-events: none;
+  right: calc(var(--ball) / 2); width: var(--roll);
   transform: scaleX(0); transform-origin: right center;
   transition: transform var(--speed) cubic-bezier(.45,.05,.25,1);
 }
+.nav-menu::before {
+  right: 0; width: calc(var(--ball) / 2); border-radius: 0 2px 2px 0;
+  opacity: 0; transition: opacity .15s ease calc(var(--speed) - .15s);
+}
 .nav-menu.open::after { transform: scaleX(1); }
-@media (max-width: 820px) { .nav-menu::after { display: none; } }
-@media (prefers-reduced-motion: reduce) { .nav-menu::after { transition: none; } }
+.nav-menu.open::before { opacity: 1; transition-delay: 0s; }
+@media (max-width: 820px) { .nav-menu::after, .nav-menu::before { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-menu::after, .nav-menu::before { transition: none; } }
