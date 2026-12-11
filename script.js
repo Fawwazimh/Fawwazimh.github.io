@@ -268,3 +268,8 @@ function showNav() {
   }, 2500);
 }
 ["mousemove", "scroll", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, showNav, { passive: true }));
+
+// Dropdown fakta: hanya satu terbuka, tutup saat klik di luar
+const factDDs = [...document.querySelectorAll(".fact-dd")];
+factDDs.forEach((d) => d.addEventListener("toggle", () => { if (d.open) factDDs.forEach((o) => o !== d && (o.open = false)); }));
+document.addEventListener("click", (e) => { if (!e.target.closest(".fact-dd")) factDDs.forEach((d) => (d.open = false)); });
