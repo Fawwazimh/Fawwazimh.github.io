@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=73">
+  <link rel="stylesheet" href="style.css?v=74">
 </head>
 <body>
   <div class="page-gallery" aria-hidden="true"></div>
@@ -58,6 +58,13 @@
         <div>
           <p>Hi, I'm <strong>Azi</strong>. I am currently studying <strong>Water Resources Engineering and Management</strong> at the Faculty of Civil and Environmental Engineering (FTSL), Institut Teknologi Bandung.</p>
           <p>My studies focus on hydrological analysis, hydraulic modeling of rivers and channels, and the management of irrigation and urban drainage systems. I am also building my Python skills to automate hydrological data analysis and GIS workflows.</p>
+          <details class="cv-dd">
+            <summary class="btn btn-ghost">My CV<span class="dd-caret" aria-hidden="true"></span></summary>
+            <div class="cv-panel">
+              <button type="button" class="cv-thumb" aria-label="Open CV in full size"><img src="assets/cv/cv-thumb.jpg" alt="Preview of Fawwazi Maseeha Hakim's CV" width="263" height="372" loading="lazy"><span class="cv-zoom">Click to enlarge</span></button>
+              <a class="cv-pdf" href="assets/cv/CV_Fawwazi_Maseeha_Hakim.pdf" target="_blank" rel="noopener">Open PDF<span class="chip-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </details>
           <!-- TODO: add 1–2 sentences about career goals (e.g. internship, research, water resources consulting) -->
         </div>
         <ul class="facts">
@@ -212,6 +219,10 @@
     <p>© <span id="year"></span> Fawwazi Maseeha Hakim · Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</p>
   </footer>
 
-  <script src="script.js?v=73"></script>
+  <dialog class="cv-modal" aria-label="CV, full size">
+    <button type="button" class="cv-close" aria-label="Close">&times;</button>
+    <img src="assets/cv/cv-page.jpg" alt="CV of Fawwazi Maseeha Hakim" width="1406" height="1988" loading="lazy">
+  </dialog>
+  <script src="script.js?v=74"></script>
 </body>
 </html>

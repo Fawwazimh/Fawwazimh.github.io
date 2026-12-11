@@ -319,3 +319,23 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 img.dd-ico { width: 18px; height: 18px; }
 .fact-dd summary:has(.wide) { flex-wrap: wrap; row-gap: .3rem; }
 .inst-logo.wide { order: 2; flex-basis: 100%; max-width: 110px; object-fit: contain; object-position: left; }
+
+/* CV: tombol -> pratinjau kecil -> layar penuh */
+.cv-dd { margin-top: 1.5rem; }
+.cv-dd summary { list-style: none; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; }
+.cv-dd summary::-webkit-details-marker { display: none; }
+.cv-dd[open] .dd-caret { transform: rotate(-135deg) translateY(-1px); }
+.cv-panel { display: flex; align-items: flex-end; gap: 1rem; margin-top: 1rem; animation: ddIn .25s ease-out; }
+.cv-thumb { position: relative; padding: 0; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; background: #fff; cursor: zoom-in; box-shadow: 0 6px 18px rgba(0,0,0,.12); transition: transform .2s, box-shadow .2s; }
+.cv-thumb img { display: block; width: 180px; height: auto; }
+.cv-thumb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+.cv-zoom { position: absolute; left: 0; right: 0; bottom: 0; padding: .35rem; font-size: .75rem; color: #fff; background: rgba(17,17,17,.7); opacity: 0; transition: opacity .2s; }
+.cv-thumb:hover .cv-zoom, .cv-thumb:focus-visible .cv-zoom { opacity: 1; }
+.cv-pdf { font-weight: 600; font-size: .92rem; }
+.cv-pdf:hover { color: #139CA4; }
+.cv-modal { margin: auto; width: min(900px, 94vw); max-height: 94vh; padding: 0; border: 0; border-radius: 8px; overflow: auto; background: #fff; }
+.cv-modal::backdrop { background: rgba(0,0,0,.7); }
+.cv-modal[open] { animation: cvIn .25s ease-out; }
+.cv-modal img { display: block; width: 100%; height: auto; }
+.cv-close { position: sticky; top: .5rem; float: right; margin: .5rem .5rem -3rem 0; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: #111; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; z-index: 1; }
+@keyframes cvIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }

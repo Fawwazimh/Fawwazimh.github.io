@@ -282,3 +282,12 @@ document.querySelectorAll("[data-tab]").forEach((a) => a.addEventListener("click
   selectTab(tab);
   (tab.closest("section") || tab).scrollIntoView({ behavior: "smooth", block: "start" });
 }));
+
+// CV: klik pratinjau -> tampil besar; tutup dengan tombol x, Esc, atau klik di luar
+const cvModal = document.querySelector(".cv-modal");
+const cvThumb = document.querySelector(".cv-thumb");
+if (cvModal && cvThumb) {
+  cvThumb.addEventListener("click", () => cvModal.showModal());
+  cvModal.querySelector(".cv-close").addEventListener("click", () => cvModal.close());
+  cvModal.addEventListener("click", (e) => { if (e.target === cvModal) cvModal.close(); });
+}
