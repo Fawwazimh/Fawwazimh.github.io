@@ -346,3 +346,4 @@ img.dd-ico { width: 18px; height: 18px; }
 /* Panel CV melayang (tidak mendorong kotak fakta & foto air terjun ke bawah) */
 .cv-dd { position: relative; z-index: 5; }
 .cv-panel { position: absolute; top: 100%; left: 0; }
+.cv-title .dd-caret { border-color: #111; }
