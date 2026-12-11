@@ -291,14 +291,15 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
 .flag { display: inline-block; vertical-align: -2px; margin-left: .35rem; border: 1px solid #ccc; border-radius: 2px; }
 .name-accent { color: var(--accent); }
 
-/* Foto samar di kiri, antara About Me dan Skills: tidak menambah jarak antar section */
-.photo-band { position: relative; height: 0; pointer-events: none; }
-.photo-band img {
-  position: absolute; left: 3vw; bottom: -74px;   /* kotak antara teks About dan judul Skills (~30px di atas judul) */
-  width: min(380px, 80vw); height: 345px; object-fit: cover; opacity: .45;
+/* Foto air terjun samar: di kanan pratinjau My CV, di belakang konten */
+.about-photo {
+  position: absolute; z-index: -1; pointer-events: none;
+  left: 290px; top: -30px;   /* di kanan pratinjau CV + "Open PDF" */
+  width: 440px; height: 400px; max-width: none; object-fit: cover; opacity: .45;
   -webkit-mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
 }
+@media (max-width: 820px) { .about-photo { display: none; } }
 .section { position: relative; z-index: 1; }
 
 /* Dropdown link di kotak fakta (University / Faculty / Major) */
