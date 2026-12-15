@@ -346,3 +346,5 @@ html, body { overflow-x: clip; }
 /* kartu project sejajar: gambar sama tinggi, label tidak ikut melar, judul langsung di bawah label */
 .project-thumb { aspect-ratio: auto !important; height: 13rem; overflow: hidden; }
 .project-body .project-tag { flex: none !important; margin-bottom: .6rem; }
+/* CV tidak lagi menimpa garis akhir bagian About: panelnya ikut memanjangkan bagian */
+.cv-dd .cv-panel { position: static !important; margin-top: 1rem; }
