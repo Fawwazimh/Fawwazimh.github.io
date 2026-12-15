@@ -341,3 +341,5 @@ html, body { overflow-x: clip; }
 }
 .np-wanted > * { position: relative; z-index: 1; }
 .np-wanted .np-wanted-contact { z-index: 3; }
+/* nama di poster pakai huruf yang sama dengan logo "Azi." di kiri atas */
+.np-wanted-name { font-family: var(--np-black); font-weight: 400; text-transform: none; letter-spacing: .01em; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1; }
