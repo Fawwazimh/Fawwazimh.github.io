@@ -74,7 +74,7 @@ const heroPhotos = Array.from({ length: 49 }, (_, i) =>
 );
 
 const TILE = 20, GAP = 1;   // ukuran kotak foto latar (px); samakan dengan style.css
-const RADIUS = 110;       // jangkauan efek (px)
+const RADIUS = 60;        // jangkauan efek (px): lingkaran sorot di sekitar kursor
 const MAX_SCALE = 1.2;    // ukuran foto tepat di bawah kursor
 const TOP_OPACITY = .30;  // opacity foto paling atas halaman
 const TOP_HOVER = .55;    // opacity maksimum saat disorot (paling atas)
