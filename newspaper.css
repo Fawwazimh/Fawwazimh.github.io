@@ -321,3 +321,23 @@ html, body { overflow-x: clip; }
 .np-wanted-contact { align-self: center; font-family: var(--np-cond); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; color: var(--np-ink); border-bottom: 1px solid var(--np-ink); padding-bottom: .1rem; }
 @media (hover: hover) { .np-wanted-contact:hover { color: var(--np-red); border-color: var(--np-red); } }
 .np-wanted img { flex: none; align-self: center; }
+
+/* ---- Kertas WANTED: kusam, kusut dan berbintik seperti potongan koran lama ---- */
+.np-frame.np-wanted { background-color: #E6D8B6; transform: rotate(-.6deg); isolation: isolate;
+  box-shadow: inset 0 0 2.2rem rgba(110, 75, 35, .35), inset 0 0 .4rem rgba(90, 60, 30, .35), 3px 5px 0 rgba(27, 20, 22, .12), 0 12px 26px rgba(27, 20, 22, .18); }
+.np-frame.np-wanted::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: multiply;
+  background:
+    /* lipatan: satu mendatar, satu miring */
+    linear-gradient(180deg, transparent calc(42% - 4px), rgba(60, 40, 20, .16) calc(42% - 1px), rgba(255, 250, 235, .6) 42%, rgba(60, 40, 20, .1) calc(42% + 2px), transparent calc(42% + 7px)),
+    linear-gradient(62deg, transparent calc(58% - 4px), rgba(60, 40, 20, .13) calc(58% - 1px), rgba(255, 250, 235, .5) 58%, transparent calc(58% + 5px)),
+    /* noda air yang memudar */
+    radial-gradient(ellipse at 78% 82%, rgba(140, 95, 45, .22), transparent 38%),
+    radial-gradient(circle at 14% 30%, rgba(140, 95, 45, .14) 0 2.2rem, rgba(140, 95, 45, .22) 2.3rem 2.4rem, transparent 2.6rem),
+    /* bintik-bintik tinta dan debu */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .14  0 0 0 0 .08  0 0 0 -9 3.2'/></filter><rect width='100%' height='100%' filter='url(%23s)' opacity='.55'/></svg>") 0 0 / 300px 300px repeat,
+    /* kusut: lekukan kertas yang lebih rapat dari halaman */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='c' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.012 .018' numOctaves='5' seed='11' stitchTiles='stitch'/><feDiffuseLighting surfaceScale='5' lighting-color='%23fff'><feDistantLight azimuth='225' elevation='48'/></feDiffuseLighting><feComponentTransfer><feFuncR type='linear' slope='1.3'/><feFuncG type='linear' slope='1.3'/><feFuncB type='linear' slope='1.3'/></feComponentTransfer></filter><rect width='100%' height='100%' fill='%23fff'/><rect width='100%' height='100%' filter='url(%23c)' opacity='.85'/></svg>") 0 0 / 500px 500px repeat;
+}
+.np-wanted > * { position: relative; z-index: 1; }
+.np-wanted .np-wanted-contact { z-index: 3; }
