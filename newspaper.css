@@ -294,3 +294,30 @@ html { background: #EFE6D6; }
 
 /* jangan sampai halaman bisa digeser ke samping */
 html, body { overflow-x: clip; }
+
+/* ---- Foto utama sebagai poster WANTED: kepala besar, nama, alias, hadiah, dan arahan ke Contact ---- */
+.np-frame.np-wanted { display: flex; flex-direction: column; align-items: stretch; align-self: stretch; padding: 1.3rem 1.1rem 1.1rem;
+  background:
+    radial-gradient(circle at 12px 12px, #5a4a44 0 3px, rgba(0, 0, 0, .25) 3.5px, transparent 5px) left top / 24px 24px no-repeat,
+    radial-gradient(circle at 12px 12px, #5a4a44 0 3px, rgba(0, 0, 0, .25) 3.5px, transparent 5px) right top / 24px 24px no-repeat,
+    radial-gradient(circle at 12px 12px, #5a4a44 0 3px, rgba(0, 0, 0, .25) 3.5px, transparent 5px) left bottom / 24px 24px no-repeat,
+    radial-gradient(circle at 12px 12px, #5a4a44 0 3px, rgba(0, 0, 0, .25) 3.5px, transparent 5px) right bottom / 24px 24px no-repeat,
+    radial-gradient(ellipse at 20% 85%, rgba(120, 80, 40, .12), transparent 45%),
+    radial-gradient(ellipse at 85% 15%, rgba(120, 80, 40, .1), transparent 40%),
+    #EFE4CF;
+  box-shadow: 3px 4px 0 rgba(27, 20, 22, .12), 0 10px 24px rgba(27, 20, 22, .12); }
+.np-wanted-head { display: block; margin: 0 0 .8rem; text-align: center; color: var(--np-ink); }
+.np-wanted-head span { display: block; font-family: var(--np-head); font-weight: 900; text-transform: uppercase; font-size: clamp(2.6rem, 5.4vw, 4rem); line-height: .9; letter-spacing: .1em; padding-left: .1em; }
+.np-wanted-head em { display: flex; align-items: center; gap: .6rem; margin-top: .35rem; font-family: var(--np-cond); font-style: normal; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; }
+.np-wanted-head em::before, .np-wanted-head em::after { content: ""; flex: 1; border-top: 3px double var(--np-ink); }
+.np-wanted .np-cap { margin-top: .6rem; }
+.np-wanted-info { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: .55rem; margin-top: .7rem; padding-top: .7rem; border-top: 3px double var(--np-ink); text-align: center; color: var(--np-ink); }
+.np-wanted-info p { margin: 0; }
+.np-wanted-name { font-family: var(--np-head); font-weight: 900; text-transform: uppercase; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.05; letter-spacing: .03em; }
+.np-wanted-alias { font-family: var(--np-body); font-style: italic; font-size: 1rem; margin-top: -.3rem !important; }
+.np-wanted-for { font-family: var(--np-body); font-size: .95rem; line-height: 1.4; max-width: 26rem; margin: 0 auto !important; }
+.np-wanted-reward { display: flex; flex-direction: column; gap: .15rem; align-self: center; padding: .45rem 1.2rem; border: 1px solid var(--np-ink); outline: 1px solid var(--np-ink); outline-offset: 3px; font-family: var(--np-body); font-style: italic; font-size: .95rem; }
+.np-wanted-reward b { font-family: var(--np-head); font-style: normal; font-weight: 900; text-transform: uppercase; letter-spacing: .14em; font-size: 1.15rem; color: var(--np-red); }
+.np-wanted-contact { align-self: center; font-family: var(--np-cond); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; color: var(--np-ink); border-bottom: 1px solid var(--np-ink); padding-bottom: .1rem; }
+@media (hover: hover) { .np-wanted-contact:hover { color: var(--np-red); border-color: var(--np-red); } }
+.np-wanted img { flex: none; align-self: center; }
