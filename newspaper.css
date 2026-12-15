@@ -53,6 +53,10 @@ main, .footer { max-width: 1180px; margin-left: auto; margin-right: auto; }
 .nav::before { display: none; }
 .nav-logo { font-family: var(--np-black); font-weight: 400; font-size: 1.7rem; color: var(--np-ink); }
 .nav-logo span { color: var(--np-red); }
+/* logo kepala koran di samping nama, pin bowling dihilangkan */
+.nav-logo { display: inline-flex; align-items: center; gap: .4rem; }
+.nav-emblem { width: 1.5rem; height: 1.5rem; flex: none; color: var(--np-ink); }
+.nav-pins { display: none !important; }
 .nav-links a { font-family: var(--np-cond); text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; color: var(--np-ink); }
 .nav-links a:hover, .nav-links a.active { color: var(--np-ink); text-decoration: underline; text-decoration-color: var(--np-red); text-decoration-thickness: 2px; }
 @media (max-width: 820px) { .nav-links { background: var(--np-paper) !important; border: 1px solid var(--np-ink); border-radius: 0 !important; box-shadow: 4px 4px 0 rgba(27, 20, 22, .15) !important; } }
