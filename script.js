@@ -73,8 +73,8 @@ const heroPhotos = Array.from({ length: 49 }, (_, i) =>
   `assets/gallery/foto-${String(i + 1).padStart(2, "0")}.jpg`
 );
 
-const TILE = 40, GAP = 1;
-const RADIUS = 140;       // jangkauan efek (px)
+const TILE = 20, GAP = 1;   // ukuran kotak foto latar (px); samakan dengan style.css
+const RADIUS = 110;       // jangkauan efek (px)
 const MAX_SCALE = 1.2;    // ukuran foto tepat di bawah kursor
 const TOP_OPACITY = .30;  // opacity foto paling atas halaman
 const TOP_HOVER = .55;    // opacity maksimum saat disorot (paling atas)
@@ -143,12 +143,12 @@ function nameBase(i) {
 }
 
 // Efek kaca pembesar: foto latar TIDAK diubah (cukup digambar sekali).
-// Yang bergerak hanya ~40 "lensa" kecil di atasnya, jadi ringan di laptop lemah.
+// Yang bergerak hanya ~130 "lensa" kecil di atasnya, jadi ringan di laptop lemah.
 const lensLayer = document.createElement("div");
 lensLayer.className = "gallery-lens";
 lensLayer.setAttribute("aria-hidden", "true");
 pageGallery.after(lensLayer);
-const LENS_POOL = 70;
+const LENS_POOL = 130;   // cukup untuk semua kotak dalam RADIUS + jejaknya
 const lenses = Array.from({ length: LENS_POOL }, () => {
   const el = document.createElement("div");
   el.className = "lens-tile";
