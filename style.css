@@ -143,11 +143,13 @@ img { max-width: 100%; display: block; }
 .lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--blue); max-width: 30rem; margin-bottom: 2.25rem; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 .btn { display: inline-block; padding: .8rem 1.5rem; border-radius: 999px; font-weight: 600; transition: transform .15s, background .2s; }
-.btn:hover { transform: translateY(-2px); }
 .btn-primary { background: var(--navy); color: var(--cream); }
-.btn-primary:hover { background: #444; }
 .btn-ghost { border: 1.5px solid var(--navy); color: var(--navy); }
-.btn-ghost:hover { background: rgba(255,255,255,.45); }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary:hover { background: #444; }
+  .btn-ghost:hover { background: rgba(255,255,255,.45); }
+}
 
 .hero-photo { display: flex; justify-content: center; position: relative; }
 .hero-photo img, .photo-placeholder {

@@ -286,7 +286,13 @@ function showNav() {
     navBar.classList.remove("show");
   }, 2500);
 }
-["mousemove", "scroll", "touchstart", "keydown"].forEach((ev) => window.addEventListener(ev, showNav, { passive: true }));
+// Di HP (tanpa hover) bar selalu tampil: kalau bar baru muncul saat layar disentuh,
+// Safari iPhone menganggap sentuhan pertama hanya "hover" dan tombol harus ditekan dua kali.
+if (window.matchMedia("(hover: hover)").matches) {
+  ["mousemove", "scroll", "keydown"].forEach((ev) => window.addEventListener(ev, showNav, { passive: true }));
+} else {
+  navBar.classList.add("show");
+}
 
 // Dropdown fakta: hanya satu terbuka, tutup saat klik di luar
 const factDDs = [...document.querySelectorAll(".fact-dd")];
