@@ -68,7 +68,7 @@ const sectionObserver = new IntersectionObserver(
 );
 document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.observe(s));
 
-// ===== Galeri foto latar dengan efek dock Mac =====
+// ===== Galeri foto latar dengan efek kaca pembesar =====
 // Isi daftar ini dengan nama file foto di folder assets/gallery/ (mis. "assets/gallery/survei-sungai.jpg").
 // Selama masih kosong, kotak berwarna dipakai sebagai placeholder.
 const heroPhotos = Array.from({ length: 49 }, (_, i) =>
@@ -82,16 +82,16 @@ const BG_OPACITY = .15;   // opacity semua foto latar (sama rata di seluruh hala
 const HOVER_OPACITY = .35; // opacity foto saat disorot kursor
 const canHover = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
 
-// Urutan foto: semua foto dipakai merata, dan foto yang sama tidak bersebelahan
-function photoIndex(i, cols) {
-  const n = heroPhotos.length;
-  const shift = cols % n === 0 ? Math.floor(i / cols) : 0; // cegah satu kolom berisi foto yang sama
-  return (i + shift) % n;
-}
+// Urutan foto per kotak (baris r, kolom c): berulang tiap 49 kotak, tetangga selalu beda foto
+const PHOTO_STEP = 17;
+const tilePhoto = (r, c) => (r * PHOTO_STEP + c) % heroPhotos.length;
 
-// Satu galeri untuk seluruh halaman: makin ke bawah makin pudar
+// Satu galeri untuk seluruh halaman. Supaya ringan, ribuan kotak TIDAK dibuat sebagai elemen HTML:
+// satu blok 49x49 kotak digambar sekali ke kanvas, lalu dipakai sebagai background yang diulang.
 const pageGallery = document.querySelector(".page-gallery");
-let tiles = [], base = [], peak = [], tileUrl = [], cols = 1, colW = TILE;
+const photoImgs = heroPhotos.map((src) => { const im = new Image(); im.src = src + "?g=1"; return im; });
+const photosReady = Promise.all(photoImgs.map((im) => im.decode().catch(() => {})));
+let cols = 1, rows = 1, colW = TILE, patternUrl = "", patternKey = "";
 let pointer = null, frame = 0;
 
 function buildGallery() {
@@ -101,44 +101,46 @@ function buildGallery() {
   pageGallery.style.height = H + "px";
   cols = Math.max(1, Math.floor((W - GAP) / (TILE + GAP)));
   colW = (W - 2 * GAP - (cols - 1) * GAP) / cols;
-  const rows = Math.ceil(H / (TILE + GAP));
-  const frag = document.createDocumentFragment();
-  tiles = []; base = []; peak = []; tileUrl = [];
-  for (let i = 0; i < cols * rows; i++) {
-    const tile = document.createElement("div");
-    tile.className = "hero-tile";
-    tileUrl[i] = `url("${heroPhotos[photoIndex(i, cols)]}?g=1")`;
-    tile.style.setProperty("--tile-bg", tileUrl[i]);
-    base[i] = BG_OPACITY;
-    peak[i] = HOVER_OPACITY;
-    tile.style.setProperty("--o", base[i].toFixed(3));
-    tiles.push(tile);
-    frag.appendChild(tile);
-  }
-  pageGallery.replaceChildren(frag);
-  dimBehindName();
+  rows = Math.ceil(H / (TILE + GAP));
+  paintPattern();
 }
 
-// Foto latar di belakang nama (h1 hero) dibuat lebih redup supaya nama mudah dibaca
-const NAME_OPACITY = BG_OPACITY;
-const heroName = document.querySelector(".hero h1");
-function dimBehindName() {
-  if (!heroName || !tiles.length) return;
-  const g = pageGallery.getBoundingClientRect();
-  const h = heroName.getBoundingClientRect();
-  const pr = heroName.parentElement.getBoundingClientRect();
-  const top = h.top - g.top, bottom = h.bottom - g.top;
-  const left = h.left - g.left, right = Math.max(h.right, pr.right) - g.left;
-  for (let i = 0; i < tiles.length; i++) {
-    const r = Math.floor(i / cols), c = i % cols;
-    const x = GAP + c * (colW + GAP), y = GAP + r * (TILE + GAP);
-    const inside = x + colW > left && x < right && y + TILE > top && y < bottom;
-    const o = inside ? Math.min(nameBase(i), NAME_OPACITY) : nameBase(i);
-    if (o !== base[i]) { base[i] = o; tiles[i].style.setProperty("--o", o.toFixed(3)); }
-  }
+function paintPattern() {
+  const n = heroPhotos.length, cw = colW + GAP, ch = TILE + GAP;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const key = cw.toFixed(3) + "/" + dpr;
+  if (key === patternKey) return;
+  patternKey = key;
+  photosReady.then(() => {
+    if (key !== patternKey) return; // ukuran layar sudah berubah lagi
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(n * cw * dpr); cv.height = Math.round(n * ch * dpr);
+    const g = cv.getContext("2d");
+    g.scale(cv.width / (n * cw), cv.height / (n * ch));
+    g.fillStyle = getComputedStyle(document.body).backgroundColor;
+    g.fillRect(0, 0, n * cw, n * ch);
+    g.globalAlpha = BG_OPACITY;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) drawCover(g, photoImgs[tilePhoto(r, c)], GAP + c * cw, GAP + r * ch, colW, TILE);
+    }
+    cv.toBlob((blob) => {
+      if (!blob || key !== patternKey) return;
+      if (patternUrl) URL.revokeObjectURL(patternUrl);
+      patternUrl = URL.createObjectURL(blob);
+      pageGallery.style.backgroundImage = `url("${patternUrl}")`;
+      pageGallery.style.backgroundSize = `${n * cw}px ${n * ch}px`;
+    }, "image/jpeg", .9);
+  });
 }
-function nameBase(i) {
-  return BG_OPACITY;
+
+// Gambar foto ke kanvas seperti background-size: cover
+function drawCover(g, im, x, y, w, h) {
+  const iw = im.naturalWidth, ih = im.naturalHeight;
+  if (!iw) return;
+  const ar = w / h;
+  let sw = iw, sh = iw / ar;
+  if (sh > ih) { sh = ih; sw = ih * ar; }
+  g.drawImage(im, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
 }
 
 // Efek kaca pembesar: foto latar TIDAK diubah (cukup digambar sekali).
@@ -157,8 +159,6 @@ function sizeCanvas() {
   lensCanvas.style.width = viewW + "px"; lensCanvas.style.height = viewH + "px";
 }
 sizeCanvas();
-// Foto dimuat sekali (URL sama dengan latar, jadi diambil dari cache)
-const photoImgs = heroPhotos.map((src) => { const im = new Image(); im.decoding = "async"; im.src = src + "?g=1"; return im; });
 
 // Efek "jejak": tile yang ditinggal kursor tidak langsung kecil, tapi mengecil pelan (SHRINK_MS).
 const SHRINK_MS = 450;
@@ -178,7 +178,7 @@ function magnify(t) {
     for (let r = r0; r <= r1; r++) {
       for (let c = c0; c <= c1; c++) {
         const i = r * cols + c;
-        if (i >= tiles.length) continue;
+        if (r >= rows) continue;
         const x = GAP + c * (colW + GAP), y = GAP + r * (TILE + GAP);
         let k = 1 - Math.hypot(pointer.x - x - colW / 2, pointer.y - y - TILE / 2) / RADIUS;
         if (k <= 0) continue;
@@ -205,18 +205,14 @@ function magnify(t) {
   ctx.clearRect(0, 0, viewW, viewH);
   const sx = scrollX, sy = scrollY; // posisi halaman -> posisi di layar
   for (const h of hits) {
-    const im = photoImgs[photoIndex(h.i, cols)];
-    if (!im.complete || !im.naturalWidth) continue;
+    const im = photoImgs[tilePhoto(Math.floor(h.i / cols), h.i % cols)];
+    if (!im.naturalWidth) continue;
     const s = 1 + (MAX_SCALE - 1) * h.k;
     const w = colW * s, hh = TILE * s;
     const x = h.x + (colW - w) / 2 - sx, y = h.y + (TILE - hh) / 2 - sy;
     if (x > viewW || y > viewH || x + w < 0 || y + hh < 0) continue;
-    // potong foto seperti background-size: cover
-    const iw = im.naturalWidth, ih = im.naturalHeight, ar = w / hh;
-    let cw = iw, ch = iw / ar;
-    if (ch > ih) { ch = ih; cw = ih * ar; }
-    ctx.globalAlpha = base[h.i] + (peak[h.i] - base[h.i]) * h.k;
-    ctx.drawImage(im, (iw - cw) / 2, (ih - ch) / 2, cw, ch, x, y, w, hh);
+    ctx.globalAlpha = BG_OPACITY + (HOVER_OPACITY - BG_OPACITY) * h.k;
+    drawCover(ctx, im, x, y, w, hh);
   }
   ctx.globalAlpha = 1;
   // terus animasi selama masih ada tile yang sedang mengecil
@@ -225,7 +221,6 @@ function magnify(t) {
 const requestMagnify = () => { if (!frame) frame = requestAnimationFrame(magnify); };
 
 buildGallery();
-if (document.fonts) document.fonts.ready.then(dimBehindName);
 let lastH = document.documentElement.scrollHeight, lastW = innerWidth, rebuildTimer;
 function maybeRebuild() {
   clearTimeout(rebuildTimer);

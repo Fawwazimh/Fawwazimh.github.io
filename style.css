@@ -130,28 +130,11 @@ img { max-width: 100%; display: block; }
 /* --- Galeri foto latar bergaya dock Mac --- */
 .page-gallery {
   position: absolute; top: 0; left: 0; right: 0; z-index: 0; overflow: hidden;
-  display: grid;
-  align-content: start;
-  grid-template-columns: repeat(auto-fill, minmax(20px, 1fr));
-  grid-auto-rows: 20px;   /* samakan dengan TILE di script.js */
-  gap: 1px; padding: 1px;   /* rapat */
+  /* mosaik foto: satu gambar yang diulang, digambar oleh script.js (kotak 20px + celah 1px) */
+  background-repeat: repeat; background-position: 0 0;
   pointer-events: none;
-  contain: layout paint;   /* ribuan kotak: isolasi supaya tidak ikut dihitung ulang */
-}
-.hero-tile {
-  --s: 1;           /* skala, diubah oleh script.js sesuai jarak kursor */
-  --o: .14;         /* opacity dasar */
-  border-radius: 0;   /* sudut lancip; foto sudah hitam-putih di file-nya (lebih ringan dari CSS filter) */
-  background: center / cover no-repeat var(--tile-bg, #ddd);
-  opacity: var(--o);
 }
 .gallery-lens { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
-.lens-tile {
-  position: absolute; top: 0; left: 0; height: 20px; opacity: 0;
-  background: center / cover no-repeat #ddd;
-  transform-origin: center; will-change: transform, opacity;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
-}
 .hero h1 {
   font-family: "Fraunces", Georgia, serif; font-weight: 600;
   font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: 1.02; letter-spacing: -.02em;
@@ -270,7 +253,6 @@ a.course:hover .course-open, a.course:focus-visible .course-open { opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .nav-ball, .nav-links, .pin, .nav-menu.open .pin { transition: none; }
   .course-tab:hover, a.course:hover { transform: none; }
-  .hero-tile { transition: none; }
   .nav-menu:not(.open) .nav-ball-face { animation: none; }
 }
 
