@@ -165,12 +165,6 @@ img { max-width: 100%; display: block; }
 .btn-ghost:hover { background: rgba(255,255,255,.45); }
 
 .hero-photo { display: flex; justify-content: center; position: relative; }
-/* Hero sederhana: foto hitam-putih di atas lingkaran aksen (2 warna) */
-.hero-photo::before {
-  content: ""; position: absolute; width: min(340px, 74vw); aspect-ratio: 1; border-radius: 50%;
-  background: var(--accent); opacity: .85; transform: translate(18px, 14px);
-}
-.hero-photo img { position: relative; filter: grayscale(1) contrast(1.05); width: min(340px, 74vw); -webkit-mask-image: none; mask-image: none; }
 .hero-photo img, .photo-placeholder {
   width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%;
   object-fit: cover; border: 0;
