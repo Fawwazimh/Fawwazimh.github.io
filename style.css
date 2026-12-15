@@ -378,3 +378,7 @@ img.dd-ico { width: 18px; height: 18px; }
 .theme-btn { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; color: var(--navy); cursor: pointer; transition: transform .35s ease; }
 .theme-btn svg { width: 1.15rem; height: 1.15rem; }
 @media (hover: hover) { .theme-btn:hover { transform: rotate(180deg); } }
+/* ikon di dalam tombol tema berputar searah jarum jam supaya kelihatan */
+@keyframes theme-spin { to { transform: rotate(360deg); } }
+.theme-btn svg { animation: theme-spin 4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .theme-btn svg { animation: none; } }
