@@ -134,6 +134,7 @@ img { max-width: 100%; display: block; }
   grid-auto-rows: 20px;   /* samakan dengan TILE di script.js */
   gap: 1px; padding: 1px;   /* rapat */
   pointer-events: none;
+  contain: layout paint;   /* ribuan kotak: isolasi supaya tidak ikut dihitung ulang */
 }
 .hero-tile {
   --s: 1;           /* skala, diubah oleh script.js sesuai jarak kursor */
@@ -142,7 +143,7 @@ img { max-width: 100%; display: block; }
   background: center / cover no-repeat var(--tile-bg, #ddd);
   opacity: var(--o);
 }
-.gallery-lens { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.gallery-lens { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 .lens-tile {
   position: absolute; top: 0; left: 0; height: 20px; opacity: 0;
   background: center / cover no-repeat #ddd;
