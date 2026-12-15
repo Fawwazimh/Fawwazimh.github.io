@@ -111,8 +111,18 @@ function paintPattern() {
   const key = cw.toFixed(3) + "/" + dpr;
   if (key === patternKey) return;
   patternKey = key;
-  photosReady.then(() => {
+  photosReady.then(() => new Promise((ok) => (window.requestIdleCallback || setTimeout)(ok))).then(() => {
     if (key !== patternKey) return; // ukuran layar sudah berubah lagi
+    // tiap foto diperkecil SEKALI ke ukuran kotak (49 kali, bukan 2.401 kali dari foto 300px)
+    const tw = Math.max(1, Math.round(colW * dpr)), th = Math.round(TILE * dpr);
+    const small = photoImgs.map((im) => {
+      const s = document.createElement("canvas");
+      s.width = tw; s.height = th;
+      const sg = s.getContext("2d");
+      sg.imageSmoothingQuality = "high";
+      drawCover(sg, im, 0, 0, tw, th);
+      return s;
+    });
     const cv = document.createElement("canvas");
     cv.width = Math.round(n * cw * dpr); cv.height = Math.round(n * ch * dpr);
     const g = cv.getContext("2d");
@@ -121,7 +131,7 @@ function paintPattern() {
     g.fillRect(0, 0, n * cw, n * ch);
     g.globalAlpha = BG_OPACITY;
     for (let r = 0; r < n; r++) {
-      for (let c = 0; c < n; c++) drawCover(g, photoImgs[tilePhoto(r, c)], GAP + c * cw, GAP + r * ch, colW, TILE);
+      for (let c = 0; c < n; c++) g.drawImage(small[tilePhoto(r, c)], GAP + c * cw, GAP + r * ch, colW, TILE);
     }
     cv.toBlob((blob) => {
       if (!blob || key !== patternKey) return;
@@ -163,7 +173,7 @@ sizeCanvas();
 // Efek "jejak": tile yang ditinggal kursor tidak langsung kecil, tapi mengecil pelan (SHRINK_MS).
 const SHRINK_MS = 450;
 const live = new Map(); // indeks tile -> k yang sedang tampil (0..1)
-let lastT = 0;
+let lastT = 0, lensDirty = false;
 function magnify(t) {
   frame = 0;
   const dt = lastT ? Math.min(100, t - lastT) : 16;
@@ -201,6 +211,8 @@ function magnify(t) {
   });
   hits.sort((p, q) => p.k - q.k); // yang paling dekat kursor digambar terakhir (paling atas)
   const ctx = lensCtx;
+  if (!hits.length && !lensDirty) { lastT = 0; return; }
+  lensDirty = hits.length > 0;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, viewW, viewH);
   const sx = scrollX, sy = scrollY; // posisi halaman -> posisi di layar
