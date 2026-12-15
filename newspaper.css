@@ -218,7 +218,7 @@ body::after {
 /* lipatan mendatar di bawah kepala koran */
 .np-masthead { position: relative; }
 .np-masthead::after {
-  content: ""; position: absolute; left: -50vw; right: -50vw; bottom: -1.6rem; height: 6px; pointer-events: none;
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1.6rem; height: 6px; pointer-events: none;
   background: linear-gradient(rgba(27, 20, 22, .07), rgba(255, 255, 255, .5) 45%, rgba(27, 20, 22, .05));
 }
 /* tepi kertas sedikit menguning */
@@ -287,3 +287,6 @@ html { background: #EFE6D6; }
 @media (hover: hover) { .np-index a:hover { color: var(--np-red); background: rgba(110, 26, 55, .06); } }
 /* potongan foto tidak ikut gaya foto utama (lingkaran, masker, latar kolase) */
 .hero-photo .np-clip img { width: 100%; height: auto; aspect-ratio: 3 / 2; margin: 0; border-radius: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; background: var(--np-surface); outline: 0; }
+
+/* jangan sampai halaman bisa digeser ke samping */
+html, body { overflow-x: clip; }
