@@ -425,13 +425,13 @@ a.course:hover { box-shadow: var(--glass-shadow), 0 14px 34px rgba(0, 0, 0, .12)
   .skill-card, .project-card, .facts, .course, .contact-item { background: rgba(255, 255, 255, .92); }
 }
 
-/* ===== PALET WARNA 2: #DCF2F1, #7FC7D9, #365486, #0F1035 =====
+/* ===== PALET WARNA 2: latar putih, #DCF2F1, #7FC7D9, #365486, #0F1035 =====
    Semua teks pakai warna paling gelap #0F1035 (kontras >= 9:1, WCAG AA). Tombol #365486. #7FC7D9 terlalu terang untuk teks,
    jadi hanya dipakai untuk rona latar, garis kiri kotak, sorotan dan hover. */
 :root {
-  --cream: #DCF2F1;
-  --foam: #DCF2F1;
-  --bg: #DCF2F1;
+  --cream: #FFFFFF;
+  --foam: #FFFFFF;
+  --bg: #FFFFFF;   /* latar putih (permintaan Azi) */
   --lime: #7FC7D9;
   --sky: #365486;
   --aqua: #7FC7D9;
@@ -442,7 +442,7 @@ a.course:hover { box-shadow: var(--glass-shadow), 0 14px 34px rgba(0, 0, 0, .12)
   --text: #0F1035;
   --muted: #0F1035;
   --shadow: 0 6px 24px rgba(54, 84, 134, .14);
-  --glass-fill: linear-gradient(135deg, rgba(220, 242, 241, .72), rgba(127, 199, 217, .28));
+  --glass-fill: linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(220, 242, 241, .5));
   --glass-edge: rgba(255, 255, 255, .7);
   --glass-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .9),
@@ -451,12 +451,6 @@ a.course:hover { box-shadow: var(--glass-shadow), 0 14px 34px rgba(0, 0, 0, .12)
     0 10px 30px rgba(15, 16, 53, .12);
 }
 ::selection { background: #7FC7D9; color: #0F1035; }
-/* Mosaik foto diberi rona #7FC7D9 */
-.page-gallery::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: #7FC7D9; mix-blend-mode: multiply; opacity: .3;
-}
-.gallery-lens { mix-blend-mode: multiply; }
 .hero h1 { color: #0F1035; }
 .name-accent, .nav-logo span { color: #365486; }
 .section-title::after { background: #365486; }
@@ -478,11 +472,11 @@ a.course:hover { box-shadow: var(--glass-shadow), 0 14px 34px rgba(0, 0, 0, .12)
 /* Teks langsung di atas mosaik: warna gelap + halo terang */
 .section-sub, .lead { color: #0F1035; }
 .section-sub, .lead, .eyebrow, .about-grid p, .cv-pdf {
-  text-shadow: 0 0 2px rgba(220, 242, 241, .95), 0 0 10px rgba(220, 242, 241, .9);
+  text-shadow: 0 0 2px rgba(255, 255, 255, .95), 0 0 10px rgba(255, 255, 255, .9);
 }
-.nav::before { background: rgba(220, 242, 241, .6); box-shadow: 0 .5px 0 rgba(54, 84, 134, .18), 0 8px 24px rgba(15, 16, 53, .06); }
-@media (max-width: 820px) { .nav-links { background: rgba(220, 242, 241, .7); } }
-.chips li { background: rgba(220, 242, 241, .55); }
+.nav::before { background: rgba(255, 255, 255, .6); box-shadow: 0 .5px 0 rgba(54, 84, 134, .18), 0 8px 24px rgba(15, 16, 53, .06); }
+@media (max-width: 820px) { .nav-links { background: rgba(255, 255, 255, .7); } }
+.chips li { background: rgba(220, 242, 241, .55); border-color: rgba(127, 199, 217, .45); border-left-color: var(--accent); }
 .facts li { border-bottom-color: rgba(54, 84, 134, .14); }
 
 /* ===== Foto hero tanpa latar: ukuran dan posisi sama seperti foto lama, hanya latarnya dihapus ===== */
