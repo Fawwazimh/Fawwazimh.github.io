@@ -149,8 +149,12 @@ img { max-width: 100%; display: block; }
   transform-origin: center; will-change: transform, opacity;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
 }
-.hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.1; margin-bottom: 1.25rem; }
-.lead { font-size: 1.1rem; color: var(--blue); max-width: 38rem; margin-bottom: 2rem; }
+.hero h1 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 600;
+  font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: 1.02; letter-spacing: -.02em;
+  margin-bottom: 1.5rem;
+}
+.lead { font-size: clamp(1.1rem, 1.6vw, 1.35rem); color: var(--blue); max-width: 30rem; margin-bottom: 2.25rem; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; }
 .btn { display: inline-block; padding: .8rem 1.5rem; border-radius: 999px; font-weight: 600; transition: transform .15s, background .2s; }
 .btn:hover { transform: translateY(-2px); }
@@ -159,7 +163,13 @@ img { max-width: 100%; display: block; }
 .btn-ghost { border: 1.5px solid var(--navy); color: var(--navy); }
 .btn-ghost:hover { background: rgba(255,255,255,.45); }
 
-.hero-photo { display: flex; justify-content: center; }
+.hero-photo { display: flex; justify-content: center; position: relative; }
+/* Hero sederhana: foto hitam-putih di atas lingkaran aksen (2 warna) */
+.hero-photo::before {
+  content: ""; position: absolute; width: min(340px, 74vw); aspect-ratio: 1; border-radius: 50%;
+  background: var(--accent); opacity: .85; transform: translate(18px, 14px);
+}
+.hero-photo img { position: relative; filter: grayscale(1) contrast(1.05); width: min(340px, 74vw); -webkit-mask-image: none; mask-image: none; }
 .hero-photo img, .photo-placeholder {
   width: min(300px, 70vw); aspect-ratio: 1; border-radius: 50%;
   object-fit: cover; border: 0;

@@ -76,8 +76,8 @@ const heroPhotos = Array.from({ length: 49 }, (_, i) =>
 const TILE = 20, GAP = 1;   // ukuran kotak foto latar (px); samakan dengan style.css
 const RADIUS = 110;       // jangkauan efek (px)
 const MAX_SCALE = 1.2;    // ukuran foto tepat di bawah kursor
-const TOP_OPACITY = .30;  // opacity foto paling atas halaman
-const TOP_HOVER = .55;    // opacity maksimum saat disorot (paling atas)
+const BG_OPACITY = .15;   // opacity semua foto latar (sama rata di seluruh halaman)
+const HOVER_OPACITY = .35; // opacity foto saat disorot kursor
 const canHover = window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
 
 // Urutan foto: semua foto dipakai merata, dan foto yang sama tidak bersebelahan
@@ -103,14 +103,12 @@ function buildGallery() {
   const frag = document.createDocumentFragment();
   tiles = []; base = []; peak = []; tileUrl = [];
   for (let i = 0; i < cols * rows; i++) {
-    const y = Math.floor(i / cols) * (TILE + GAP);
-    const fade = Math.max(0, 1 - y / H); // turun merata: 1 di atas -> 0 di bawah
     const tile = document.createElement("div");
     tile.className = "hero-tile";
     tileUrl[i] = `url("${heroPhotos[photoIndex(i, cols)]}?g=1")`;
     tile.style.setProperty("--tile-bg", tileUrl[i]);
-    base[i] = TOP_OPACITY * fade;
-    peak[i] = base[i] + (TOP_HOVER - TOP_OPACITY) * fade + .04;
+    base[i] = BG_OPACITY;
+    peak[i] = HOVER_OPACITY;
     tile.style.setProperty("--o", base[i].toFixed(3));
     tiles.push(tile);
     frag.appendChild(tile);
@@ -120,7 +118,7 @@ function buildGallery() {
 }
 
 // Foto latar di belakang nama (h1 hero) dibuat lebih redup supaya nama mudah dibaca
-const NAME_OPACITY = .18;
+const NAME_OPACITY = BG_OPACITY;
 const heroName = document.querySelector(".hero h1");
 function dimBehindName() {
   if (!heroName || !tiles.length) return;
@@ -138,8 +136,7 @@ function dimBehindName() {
   }
 }
 function nameBase(i) {
-  const y = Math.floor(i / cols) * (TILE + GAP);
-  return TOP_OPACITY * Math.max(0, 1 - y / parseFloat(pageGallery.style.height));
+  return BG_OPACITY;
 }
 
 // Efek kaca pembesar: foto latar TIDAK diubah (cukup digambar sekali).
