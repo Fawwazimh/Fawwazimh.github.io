@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="np">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F5F0">
   <title>Fawwazi Maseeha Hakim | Water Resources Engineering Portfolio</title>
   <meta name="description" content="Portfolio of Fawwazi Maseeha Hakim (Azi), Water Resources Engineering and Management student at FTSL, Institut Teknologi Bandung.">
   <meta name="google-site-verification" content="AU1Ep8y8-o9mtAT8tvlR8Vrph7MyHxKppp46676_Gr8" />
@@ -19,7 +20,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=93">
+  <link rel="stylesheet" href="style.css?v=96">
+  <link rel="stylesheet" href="palette3.css?v=1">
+  <link rel="stylesheet" href="photo.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500&family=Playfair+Display:wght@900&family=Pirata+One&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="newspaper.css?v=1">
 </head>
 <body>
   <div class="page-gallery" aria-hidden="true"></div>
@@ -42,19 +47,54 @@
     </div>
   </header>
 
+  <div class="np-masthead" aria-hidden="true">
+    <div class="np-top">
+      <div class="np-ear"><b>Weather</b>Rain over the Citarum basin; rivers rising by evening.</div>
+      <p class="np-title"><span>The New-York</span><svg class="np-emblem" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1"/><path d="M14 30h36l-4 14H18z" fill="currentColor"/><path d="M20 30v-6h24v6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 47c3-2.5 5-2.5 8 0s5 2.5 8 0 5-2.5 8 0 5 2.5 8 0 5-2.5 8 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 11c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z" fill="currentColor"/></svg><span>Tribune.</span></p>
+      <div class="np-ear"><b>Rivers &middot; Floods &middot; Irrigation</b>Fresh from the field, every edition.</div>
+    </div>
+    <div class="np-dateline"><span>Vol. V &middot; No. 5</span><span class="np-date">Bandung, Indonesia</span><span class="np-red">Price: Free</span></div>
+  </div>
   <main>
     <!-- HERO -->
     <section id="home" class="hero">
       <!-- Galeri foto latar (efek dock Mac). Daftar foto diatur di script.js → heroPhotos -->
       <div class="hero-text">
         <h1>Hi, I'm Azi<span class="name-accent">.</span></h1>
-        <p class="lead">Fawwazi Maseeha Hakim. I study water resources engineering at ITB, working on rivers, floods and irrigation.</p>
-        <a href="#projects" class="btn btn-primary">See my work</a>
+        <p class="np-deck" aria-hidden="true">Inside the life of a student who follows the water</p>
+        <p class="np-by" aria-hidden="true">By Tribune Staff <span>|</span> Special Correspondent</p>
+        <p class="lead"><span class="np-place" aria-hidden="true">Bandung &mdash; </span>Fawwazi Maseeha Hakim. I study water resources engineering at ITB, working on rivers, floods and irrigation.</p>
+        <div class="np-story" aria-hidden="true">
+          <p>His studies focus on hydrological analysis, hydraulic modeling of rivers and channels, and the management of irrigation and urban drainage systems.</p>
+          <p>He is also building his Python skills to automate hydrological data analysis and GIS workflows.</p>
+          <p class="np-cont">Full story in About Me</p>
+        </div>
+        <a href="#projects" class="btn btn-primary">See my project</a>
       </div>
       <div class="hero-photo">
-        <img src="assets/foto.jpg" alt="Fawwazi Maseeha Hakim at a dam site visit" width="300" height="300">
+        <div class="np-clips np-clips-l" aria-hidden="true"><figure class="np-clip"><img src="assets/gallery/foto-46.jpg" alt="" width="300" height="300" loading="lazy"><figcaption>In the river.</figcaption></figure><figure class="np-clip"><img src="assets/gallery/foto-03.jpg" alt="" width="300" height="300" loading="lazy"><figcaption>Out in the field.</figcaption></figure></div>
+        <figure class="np-frame">
+          <span class="np-tag" aria-hidden="true">Exclusive Photograph</span>
+          <img class="cutout" src="assets/foto-cutout.webp" alt="Fawwazi Maseeha Hakim at a dam site visit" width="300" height="300">
+          <figcaption class="np-cap">Azi at a dam site visit.</figcaption>
+        </figure>
+        <div class="np-clips np-clips-r" aria-hidden="true"><figure class="np-clip"><img src="assets/gallery/foto-49.jpg" alt="" width="300" height="300" loading="lazy"><figcaption>On the beach.</figcaption></figure><figure class="np-clip"><img src="assets/gallery/foto-48.jpg" alt="" width="300" height="300" loading="lazy"><figcaption>Down the river.</figcaption></figure></div>
+        <aside class="np-side">
+          <h3>A Student of Rivers and Rain</h3>
+          <p class="np-byline">By Our Correspondent &middot; Bandung</p>
+          <p>At ITB&rsquo;s Faculty of Civil and Environmental Engineering, Azi studies how water moves through rivers, channels and farm fields.</p>
+          <blockquote>&ldquo;Working on rivers, floods and irrigation.&rdquo;</blockquote>
+          <div class="np-index"><b>Inside This Edition</b>
+            <a href="#about">About Me <i>2</i></a><a href="#skills">Skills &amp; Software <i>3</i></a><a href="#academics">Relevant Coursework <i>4</i></a><a href="#projects">Projects <i>5</i></a><a href="#contact">Contact <i>6</i></a>
+          </div>
+        </aside>
       </div>
     </section>
+
+    <div class="np-band" aria-hidden="true">
+      <p class="np-band-head"><span>Scenes From the Field</span><em>Pictures from the Azi archive</em></p>
+      <div class="np-band-row"><figure class="np-clip"><img src="assets/gallery/foto-16.jpg" alt="" width="300" height="300" loading="lazy"></figure><figure class="np-clip"><img src="assets/gallery/np-fig3.jpg" alt="" width="900" height="600" loading="lazy"></figure><figure class="np-clip"><img src="assets/gallery/np-fig4.jpg" alt="" width="900" height="600" loading="lazy"></figure><figure class="np-clip"><img src="assets/gallery/foto-13.jpg" alt="" width="300" height="300" loading="lazy"></figure><figure class="np-clip"><img src="assets/gallery/np-fig6.jpg" alt="" width="900" height="600" loading="lazy"></figure><figure class="np-clip"><img src="assets/gallery/foto-33.jpg" alt="" width="300" height="300" loading="lazy"></figure></div>
+    </div>
 
     <!-- ABOUT -->
     <section id="about" class="section">
@@ -67,16 +107,16 @@
             <img class="about-photo" src="assets/waterfall.jpg" alt="" aria-hidden="true" loading="lazy">
             <h3 class="section-title cv-title">My CV</h3>
             <div class="cv-panel">
-              <button type="button" class="cv-thumb" aria-label="Open CV in full size"><img src="assets/cv/cv-thumb.jpg?v=4" alt="Preview of Fawwazi Maseeha Hakim's CV" width="263" height="372" loading="lazy"><span class="cv-zoom">Click to enlarge</span></button>
-              <a class="cv-pdf" href="assets/cv/CV_Fawwazi_Maseeha_Hakim.pdf?v=4" target="_blank" rel="noopener">Open PDF<span class="chip-arrow" aria-hidden="true">↗</span></a>
+              <button type="button" class="cv-thumb" aria-label="Open CV in full size"><img src="assets/cv/cv-thumb-w3.jpg" alt="Preview of Fawwazi Maseeha Hakim's CV" width="263" height="372" loading="lazy"><span class="cv-zoom">Click to enlarge</span></button>
+              <a class="cv-pdf" href="assets/cv/CV_Fawwazi_Maseeha_Hakim_w3.pdf" target="_blank" rel="noopener">Open PDF<span class="chip-arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
           <!-- TODO: add 1–2 sentences about career goals (e.g. internship, research, water resources consulting) -->
         </div>
         <ul class="facts">
-          <li><span>University</span><details class="fact-dd"><summary><img class="inst-logo round" src="assets/logos/itb.png" alt="ITB logo" height="24" loading="lazy">Institut Teknologi Bandung<span class="dd-caret" aria-hidden="true"></span></summary><div class="dd-menu"><a href="https://itb.ac.id/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Official website<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/itb1920/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram @itb1920<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://en.wikipedia.org/wiki/Bandung_Institute_of_Technology" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="15" font-family="Georgia,serif" font-weight="700" fill="currentColor">W</text></svg>Wikipedia<span class="chip-arrow" aria-hidden="true">↗</span></a></div></details></li>
-          <li><span>Faculty</span><details class="fact-dd"><summary><img class="inst-logo" src="assets/logos/ftsl.png" alt="FTSL ITB logo" height="24" loading="lazy">Civil and Environmental Engineering (FTSL)<span class="dd-caret" aria-hidden="true"></span></summary><div class="dd-menu"><a href="https://ftsl.itb.ac.id/en/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Official website<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/ftsl_itb/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram @ftsl_itb<span class="chip-arrow" aria-hidden="true">↗</span></a></div></details></li>
-          <li><span>Major</span><details class="fact-dd"><summary><img class="inst-logo wide" src="assets/logos/tpsda.png" alt="TPSDA ITB logo" height="24" loading="lazy">Water Resources Engineering and Management<span class="dd-caret" aria-hidden="true"></span></summary><div class="dd-menu"><a href="https://itb.ac.id/program-studi-sarjana-teknik-dan-pengelolaan-sumber-daya-air" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Study program page<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/tpsda_itb/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram @tpsda_itb<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/himasda_itb/" target="_blank" rel="noopener"><img class="dd-ico round" src="assets/logos/himasda.png" alt="" loading="lazy">HIMASDA ITB (student association) @himasda_itb<span class="chip-arrow" aria-hidden="true">↗</span></a></div></details></li>
+          <li><span>University</span><details class="fact-dd"><summary><img class="inst-logo round" src="assets/logos/itb-w3.png" alt="ITB logo" height="24" loading="lazy">Institut Teknologi Bandung<span class="dd-caret" aria-hidden="true"></span></summary><div class="dd-menu"><a href="https://itb.ac.id/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Official website<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/itb1920/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram @itb1920<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://en.wikipedia.org/wiki/Bandung_Institute_of_Technology" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="15" font-family="Georgia,serif" font-weight="700" fill="currentColor">W</text></svg>Wikipedia<span class="chip-arrow" aria-hidden="true">↗</span></a></div></details></li>
+          <li><span>Faculty</span><details class="fact-dd"><summary><img class="inst-logo" src="assets/logos/ftsl-w3.png" alt="FTSL ITB logo" height="24" loading="lazy">Civil and Environmental Engineering (FTSL)<span class="dd-caret" aria-hidden="true"></span></summary><div class="dd-menu"><a href="https://ftsl.itb.ac.id/en/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Official website<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/ftsl_itb/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram @ftsl_itb<span class="chip-arrow" aria-hidden="true">↗</span></a></div></details></li>
+          <li><span>Major</span><details class="fact-dd"><summary><img class="inst-logo wide" src="assets/logos/tpsda-w3.png" alt="TPSDA ITB logo" height="24" loading="lazy">Water Resources Engineering and Management<span class="dd-caret" aria-hidden="true"></span></summary><div class="dd-menu"><a href="https://itb.ac.id/program-studi-sarjana-teknik-dan-pengelolaan-sumber-daya-air" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Study program page<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/tpsda_itb/" target="_blank" rel="noopener"><svg class="dd-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Instagram @tpsda_itb<span class="chip-arrow" aria-hidden="true">↗</span></a><a href="https://www.instagram.com/himasda_itb/" target="_blank" rel="noopener"><img class="dd-ico round" src="assets/logos/himasda.png" alt="" loading="lazy">HIMASDA ITB (student association) @himasda_itb<span class="chip-arrow" aria-hidden="true">↗</span></a></div></details></li>
           <li><span>Current Semester</span><a class="map-link" href="#tab-sem5" data-tab="tab-sem5" title="See semester 5 coursework">5th</a></li>
           <li><span>Location</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bandung,+Indonesia" target="_blank" rel="noopener" title="Open in Google Maps">Bandung</a> &amp; <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Batam,+Indonesia" target="_blank" rel="noopener" title="Open in Google Maps">Batam</a>, <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Indonesia" target="_blank" rel="noopener" title="Open in Google Maps">Indonesia</a> <svg class="flag" viewBox="0 0 3 2" width="21" height="14" role="img" aria-label="Indonesian flag"><rect width="3" height="1" fill="#E70011"/><rect y="1" width="3" height="1" fill="#fff"/></svg></li>
         </ul>
@@ -226,8 +266,9 @@
 
   <dialog class="cv-modal" aria-label="CV, full size">
     <button type="button" class="cv-close" aria-label="Close">&times;</button>
-    <img src="assets/cv/cv-page.jpg?v=4" alt="CV of Fawwazi Maseeha Hakim" width="1406" height="1988" loading="lazy">
+    <img src="assets/cv/cv-page-w3.jpg" alt="CV of Fawwazi Maseeha Hakim" width="1406" height="1988" loading="lazy">
   </dialog>
   <script src="script.js?v=94"></script>
+<script>{const d=document.querySelector(".np-date");if(d){const t=()=>{const n=new Date();d.textContent="Bandung, "+n.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+" \u00b7 "+n.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit"});};t();setInterval(t,1000);}}</script>
 </body>
 </html>
