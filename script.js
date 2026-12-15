@@ -143,18 +143,23 @@ function nameBase(i) {
 }
 
 // Efek kaca pembesar: foto latar TIDAK diubah (cukup digambar sekali).
-// Yang bergerak hanya ~130 "lensa" kecil di atasnya, jadi ringan di laptop lemah.
-const lensLayer = document.createElement("div");
-lensLayer.className = "gallery-lens";
-lensLayer.setAttribute("aria-hidden", "true");
-pageGallery.after(lensLayer);
-const LENS_POOL = 130;   // cukup untuk semua kotak dalam RADIUS + jejaknya
-const lenses = Array.from({ length: LENS_POOL }, () => {
-  const el = document.createElement("div");
-  el.className = "lens-tile";
-  lensLayer.appendChild(el);
-  return { el, i: -1, on: false };
-});
+// Sorotan digambar di SATU <canvas> seukuran layar, bukan ratusan elemen HTML,
+// jadi browser tidak perlu menghitung ulang tata letak setiap kursor bergerak.
+const lensCanvas = document.createElement("canvas");
+lensCanvas.className = "gallery-lens";
+lensCanvas.setAttribute("aria-hidden", "true");
+pageGallery.after(lensCanvas);
+const lensCtx = lensCanvas.getContext("2d");
+let dpr = 1, viewW = 0, viewH = 0;
+function sizeCanvas() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  viewW = document.documentElement.clientWidth; viewH = innerHeight;
+  lensCanvas.width = Math.round(viewW * dpr); lensCanvas.height = Math.round(viewH * dpr);
+  lensCanvas.style.width = viewW + "px"; lensCanvas.style.height = viewH + "px";
+}
+sizeCanvas();
+// Foto dimuat sekali (URL sama dengan latar, jadi diambil dari cache)
+const photoImgs = heroPhotos.map((src) => { const im = new Image(); im.decoding = "async"; im.src = src + "?g=1"; return im; });
 
 // Efek "jejak": tile yang ditinggal kursor tidak langsung kecil, tapi mengecil pelan (SHRINK_MS).
 const SHRINK_MS = 450;
@@ -195,18 +200,26 @@ function magnify(t) {
     const r = Math.floor(i / cols), c = i % cols;
     hits.push({ i, k, x: GAP + c * (colW + GAP), y: GAP + r * (TILE + GAP) });
   });
-  hits.sort((p, q) => q.k - p.k);
-  lenses.forEach((L, j) => {
-    const h = hits[j];
-    if (!h) { if (L.on) { L.el.style.opacity = 0; L.on = false; } return; }
-    if (L.i !== h.i) { L.el.style.backgroundImage = tileUrl[h.i]; L.i = h.i; }
+  hits.sort((p, q) => p.k - q.k); // yang paling dekat kursor digambar terakhir (paling atas)
+  const ctx = lensCtx;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, viewW, viewH);
+  const sx = scrollX, sy = scrollY; // posisi halaman -> posisi di layar
+  for (const h of hits) {
+    const im = photoImgs[photoIndex(h.i, cols)];
+    if (!im.complete || !im.naturalWidth) continue;
     const s = 1 + (MAX_SCALE - 1) * h.k;
-    L.el.style.width = colW + "px";
-    L.el.style.transform = `translate3d(${h.x}px, ${h.y}px, 0) scale(${s.toFixed(3)})`;
-    L.el.style.opacity = (base[h.i] + (peak[h.i] - base[h.i]) * h.k).toFixed(3);
-    L.el.style.zIndex = Math.round(h.k * 100);
-    L.on = true;
-  });
+    const w = colW * s, hh = TILE * s;
+    const x = h.x + (colW - w) / 2 - sx, y = h.y + (TILE - hh) / 2 - sy;
+    if (x > viewW || y > viewH || x + w < 0 || y + hh < 0) continue;
+    // potong foto seperti background-size: cover
+    const iw = im.naturalWidth, ih = im.naturalHeight, ar = w / hh;
+    let cw = iw, ch = iw / ar;
+    if (ch > ih) { ch = ih; cw = ih * ar; }
+    ctx.globalAlpha = base[h.i] + (peak[h.i] - base[h.i]) * h.k;
+    ctx.drawImage(im, (iw - cw) / 2, (ih - ch) / 2, cw, ch, x, y, w, hh);
+  }
+  ctx.globalAlpha = 1;
   // terus animasi selama masih ada tile yang sedang mengecil
   if (live.size > target.size) requestMagnify(); else lastT = 0;
 }
@@ -221,10 +234,10 @@ function maybeRebuild() {
     pageGallery.style.height = "0px";
     const H = document.documentElement.scrollHeight;
     pageGallery.style.height = lastH + "px";
-    if (Math.abs(H - lastH) > TILE || innerWidth !== lastW) { lastH = H; lastW = innerWidth; buildGallery(); live.clear(); lenses.forEach((L) => (L.i = -1)); }
+    if (Math.abs(H - lastH) > TILE || innerWidth !== lastW) { lastH = H; lastW = innerWidth; buildGallery(); live.clear(); }
   }, 200);
 }
-window.addEventListener("resize", maybeRebuild);
+window.addEventListener("resize", () => { sizeCanvas(); requestMagnify(); maybeRebuild(); });
 window.addEventListener("load", maybeRebuild);
 new ResizeObserver(maybeRebuild).observe(document.querySelector("main"));
 
