@@ -348,3 +348,5 @@ html, body { overflow-x: clip; }
 .project-body .project-tag { flex: none !important; margin-bottom: .6rem; }
 /* CV tidak lagi menimpa garis akhir bagian About: panelnya ikut memanjangkan bagian */
 .cv-dd .cv-panel { position: static !important; margin-top: 1rem; }
+/* tombol ganti tema dalam gaya koran */
+.theme-btn { border-radius: 0; border: 1px solid var(--np-ink); outline: 1px solid var(--np-ink); outline-offset: 2px; color: var(--np-ink); background: var(--np-paper); }
