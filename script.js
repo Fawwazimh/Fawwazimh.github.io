@@ -18,6 +18,8 @@ function measureRoll() {
 }
 
 function setMenu(open) {
+  // Pin bowling cuma muncul sekali: setelah dijatuhkan bola, tidak berdiri lagi saat menu ditutup
+  if (!open && menu.classList.contains("open")) menu.classList.add("pins-gone");
   menu.classList.toggle("open", open);
   ball.setAttribute("aria-expanded", open);
   ball.setAttribute("aria-label", open ? "Close menu" : "Open menu");

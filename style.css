@@ -97,6 +97,8 @@ img { max-width: 100%; display: block; }
   transition: transform 0s linear calc(var(--speed) + .05s), opacity .7s ease calc(var(--speed) + .05s);
 }
 .pin-gloss { fill: #fff; stroke: none; opacity: .9; }
+/* setelah sekali dijatuhkan, pin tidak muncul lagi (sampai halaman dimuat ulang) */
+.nav-menu.pins-gone .pin { visibility: hidden; }
 .nav-menu.open .pin {
   opacity: 0;
   transition: transform .45s cubic-bezier(.5,0,.75,.4) var(--hit), opacity .5s ease calc(var(--hit) + .2s);
