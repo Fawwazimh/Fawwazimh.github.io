@@ -384,3 +384,6 @@ img.dd-ico { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) { .theme-btn svg { animation: none; } }
 /* bar atas selalu tampil (tidak menunggu digeser) */
 .nav { transform: none; opacity: 1; }
+/* logo ITB hitam seperti cap di samping "Azi." (tema Warna 3; di Koran diganti lambang kapal) */
+.nav-itb { display: inline-block; width: 1.75rem; height: 1.75rem; margin-left: .45rem; vertical-align: middle; position: relative; top: -.1em; }
+html.np .nav-itb { display: none; }
