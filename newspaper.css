@@ -364,12 +364,23 @@ body {
 .np-wanted-head { container-type: inline-size; }
 .np-wanted-head span { font-size: min(4rem, 18cqi); letter-spacing: .04em; padding-left: .04em; }
 
-/* ---- Border duri hitam di kiri dan kanan halaman (khusus Koran) ---- */
+/* ---- Border duri hitam di kiri dan kanan halaman (khusus Koran) ----
+   tiga potong: sudut atas, batang tengah yang diulang, sudut bawah; isi halaman digeser ke dalam supaya border tidak tertutup */
+html.np { --np-bw: clamp(4.5rem, 8vw, 11rem); }
 html.np::before, html.np::after {
-  content: ""; position: fixed; top: 4.9rem; bottom: .6rem; z-index: 9; pointer-events: none;
-  width: min(15rem, calc((100vw - 1180px) / 2 - .5rem));
-  background: url("assets/np-border.svg") left center / contain no-repeat;
+  content: ""; position: fixed; top: 5.35rem; bottom: .4rem; z-index: 9; pointer-events: none; box-sizing: border-box;
+  width: var(--np-bw);
+  padding: calc(var(--np-bw) * 1.2273) 0;
+  background-image: url("assets/np-border-top.svg"), url("assets/np-border-bottom.svg"), url("assets/np-border-mid.svg");
+  background-size: 100% auto, 100% auto, 100% auto;
+  background-position: left top, left bottom, left top;
+  background-repeat: no-repeat, no-repeat, no-repeat round;
+  background-origin: border-box, border-box, content-box;
+  background-clip: border-box, border-box, content-box;
 }
-html.np::before { left: .4rem; }
-html.np::after { right: .4rem; transform: scaleX(-1); }
-@media (max-width: 1300px) { html.np::before, html.np::after { display: none; } }
+html.np::before { left: 0; }
+html.np::after { right: 0; transform: scaleX(-1); }
+html.np body { padding-left: var(--np-bw); padding-right: var(--np-bw); }
+@media (max-width: 820px) {
+  html.np { --np-bw: 1.9rem; }
+}
