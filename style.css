@@ -387,12 +387,6 @@ img.dd-ico { width: 18px; height: 18px; }
 /* logo ITB hitam seperti cap di samping "Azi." (tema Warna 3; di Koran diganti lambang kapal) */
 .nav-itb { display: inline-block; width: 1.75rem; height: 1.75rem; margin-left: .45rem; vertical-align: middle; position: relative; top: -.1em; }
 html.np .nav-itb { display: none; }
-/* panah bayangan (75%) di bawah tombol tema, khusus Warna 3, hilang setelah halaman digulir */
-.nav-brand { position: relative; }
-.theme-hint { position: absolute; right: 0; top: calc(100% + .5rem); width: 2.2rem; height: 4.2rem; pointer-events: none; opacity: .75;
-  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 80'><path d='M20 0 L38 24 H27 V80 H13 V24 H2 Z' fill='%231B1416'/></svg>") center top / contain no-repeat;
-  filter: blur(.4px) drop-shadow(0 3px 4px rgba(27, 20, 22, .35));
-  animation: theme-hint-bob 1.6s ease-in-out infinite; transition: opacity .3s ease; }
-@keyframes theme-hint-bob { 50% { transform: translateY(.45rem); } }
-html.np .theme-hint, html.scrolled .theme-hint { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .theme-hint { animation: none; } }
+/* kotak mosaik berbentuk panah (foto 75%) yang menunjuk tombol tema, khusus Warna 3; digambar oleh script.js */
+.tile-arrow { position: absolute; pointer-events: none; }
+html.np .tile-arrow { display: none; }

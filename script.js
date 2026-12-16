@@ -103,7 +103,43 @@ function buildGallery() {
   colW = (W - 2 * GAP - (cols - 1) * GAP) / cols;
   rows = Math.ceil(H / (TILE + GAP));
   paintPattern();
+  paintTileArrow();
 }
+
+// Panah dari kotak mosaik (foto 75%) yang menunjuk tombol ganti tema; disembunyikan di tema Koran lewat CSS
+const ARROW_OPACITY = .75;
+const ARROW_SHAPE = [[0, 0], [1, -1], [1, 0], [1, 1], [2, -2], [2, 0], [2, 2], [3, 0], [4, 0], [5, 0]]; // [baris, kolom] dari ujung panah
+let tileArrow = null;
+function paintTileArrow() {
+  const btn = document.querySelector(".theme-btn"), bar = document.querySelector(".nav");
+  if (!btn || !bar) return;
+  const b = btn.getBoundingClientRect(), gr = pageGallery.getBoundingClientRect();
+  const cw = colW + GAP, ch = TILE + GAP;
+  const c0 = Math.round((b.left + b.width / 2 - gr.left - GAP - colW / 2) / cw);
+  const r0 = Math.ceil((bar.getBoundingClientRect().bottom - (gr.top + scrollY) - GAP) / ch);
+  const cells = ARROW_SHAPE.map(([dr, dc]) => [r0 + dr, c0 + dc]).filter(([r, c]) => c >= 0 && c < cols && r >= 0);
+  if (!cells.length) return;
+  const cMin = Math.min(...cells.map((x) => x[1])), cMax = Math.max(...cells.map((x) => x[1]));
+  const rMin = Math.min(...cells.map((x) => x[0])), rMax = Math.max(...cells.map((x) => x[0]));
+  if (!tileArrow) { tileArrow = document.createElement("canvas"); tileArrow.className = "tile-arrow"; tileArrow.setAttribute("aria-hidden", "true"); pageGallery.appendChild(tileArrow); }
+  const x0 = GAP + cMin * cw, y0 = GAP + rMin * ch;
+  const w = (cMax - cMin) * cw + colW, h = (rMax - rMin) * ch + TILE;
+  const d = Math.min(2, window.devicePixelRatio || 1);
+  tileArrow.width = Math.round(w * d); tileArrow.height = Math.round(h * d);
+  Object.assign(tileArrow.style, { left: x0 + "px", top: y0 + "px", width: w + "px", height: h + "px" });
+  photosReady.then(() => {
+    const g = tileArrow.getContext("2d");
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const bg = getComputedStyle(document.body).backgroundColor;
+    cells.forEach(([r, c]) => {
+      const x = GAP + c * cw - x0, y = GAP + r * ch - y0;
+      g.globalAlpha = 1; g.fillStyle = bg; g.fillRect(x, y, colW, TILE);
+      g.globalAlpha = ARROW_OPACITY; drawCover(g, photoImgs[tilePhoto(r, c)], x, y, colW, TILE);
+    });
+  });
+}
+if (document.fonts) document.fonts.ready.then(() => paintTileArrow());
 
 function paintPattern() {
   const n = heroPhotos.length, cw = colW + GAP, ch = TILE + GAP;

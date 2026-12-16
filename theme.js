@@ -37,7 +37,7 @@
     const pv = document.getElementById("pv");
     if (pv) pv.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.m === m)));
     if (save) { try { localStorage.setItem("azi-theme", String(m)); } catch (e) {} }
-    requestAnimationFrame(() => { try { patternKey = ""; paintPattern(); } catch (e) {} });
+    requestAnimationFrame(() => { try { patternKey = ""; paintPattern(); } catch (e) {} try { paintTileArrow(); } catch (e) {} });
   }
 
   if (btn) btn.addEventListener("click", () => {
@@ -49,9 +49,4 @@
   try { const s = localStorage.getItem("azi-theme"); if (s !== null && THEMES.some((x) => String(x.m) === s)) saved = +s; } catch (e) {}
   window.aziTheme = { apply, saved };
   if (!document.getElementById("pv")) apply(saved, false);
-})();
-/* panah petunjuk di bawah tombol tema hilang setelah halaman digulir */
-(function () {
-  const f = () => document.documentElement.classList.toggle("scrolled", window.scrollY > 80);
-  window.addEventListener("scroll", f, { passive: true }); f();
 })();
