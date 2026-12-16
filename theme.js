@@ -50,3 +50,8 @@
   window.aziTheme = { apply, saved };
   if (!document.getElementById("pv")) apply(saved, false);
 })();
+/* panah petunjuk di bawah tombol tema hilang setelah halaman digulir */
+(function () {
+  const f = () => document.documentElement.classList.toggle("scrolled", window.scrollY > 80);
+  window.addEventListener("scroll", f, { passive: true }); f();
+})();
