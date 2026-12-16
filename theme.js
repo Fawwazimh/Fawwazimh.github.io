@@ -2,7 +2,7 @@
 (function () {
   const THEMES = [
     { m: 4, name: "Maroon", color: "#F8F5F0" },
-    { m: 5, name: "Newspaper", color: "#F8F5F0" }
+    { m: 5, name: "Newspaper", color: "#E3D5BA" }
   ];
   const $ = (s) => document.querySelector(s);
   const g = $("#glass-css"), p = $("#palette-css"), p2 = $("#palette2-css"), p3 = $("#palette3-css"), np = $("#np-css");
