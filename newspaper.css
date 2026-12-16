@@ -363,3 +363,13 @@ body {
 /* ---- Tulisan WANTED selalu muat dan pas di tengah kertas poster ---- */
 .np-wanted-head { container-type: inline-size; }
 .np-wanted-head span { font-size: min(4rem, 18cqi); letter-spacing: .04em; padding-left: .04em; }
+
+/* ---- Border duri hitam di kiri dan kanan halaman (khusus Koran) ---- */
+html.np::before, html.np::after {
+  content: ""; position: fixed; top: 4.9rem; bottom: .6rem; z-index: 9; pointer-events: none;
+  width: min(15rem, calc((100vw - 1180px) / 2 - .5rem));
+  background: url("assets/np-border.svg") left center / contain no-repeat;
+}
+html.np::before { left: .4rem; }
+html.np::after { right: .4rem; transform: scaleX(-1); }
+@media (max-width: 1300px) { html.np::before, html.np::after { display: none; } }
