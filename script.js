@@ -106,8 +106,8 @@ function buildGallery() {
   paintTileArrow();
 }
 
-// Panah dari kotak mosaik (foto 75%) yang menunjuk tombol ganti tema; disembunyikan di tema Koran lewat CSS
-const ARROW_OPACITY = .75;
+// Panah dari kotak mosaik (foto 50%) yang menunjuk tombol ganti tema; disembunyikan di tema Koran lewat CSS
+const ARROW_OPACITY = .5;
 const ARROW_SHAPE = [[0, 0], [1, -1], [1, 0], [1, 1], [2, -2], [2, 0], [2, 2], [3, 0], [4, 0], [5, 0]]; // [baris, kolom] dari ujung panah
 let tileArrow = null;
 function paintTileArrow() {
